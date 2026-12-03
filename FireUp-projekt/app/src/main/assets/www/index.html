@@ -897,7 +897,7 @@ async function connect(){
     else { await dbDoc.set({state:JSON.stringify(S),at:Date.now()}); }
     S.eq=S.eq||{};S.owned=S.owned||[];applySkin();
     lbRef=db.collection("lb");myLb=lbRef.doc(id);lbPush();
-    lbRef.onSnapshot(q=>{LB=(q.docs||[]).filter(d=>d.exists).map(d=>Object.assign({id:d.id,me:d.id===id},d.data()));if(view==="lb")render()},()=>{});
+    lbRef.onSnapshot(q=>{LB=(q.docs||[]).filter(d=>d.exists&&LB_HIDE.indexOf(d.id)<0).map(d=>Object.assign({id:d.id,me:d.id===id},d.data()));if(view==="lb")render()},()=>{});
     myAt=(snap.exists&&snap.data().at)||Date.now();
     dbDoc.onSnapshot(d=>{try{const v=d&&d.exists&&d.data();if(!v||!v.state||!(v.at>myAt))return;myAt=v.at;S=JSON.parse(v.state);S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];lsSet();applySkin();render();showBan()}catch(e){}},()=>{});
     syncMode="synchronizované v účte"; render(); showBan();
@@ -1026,6 +1026,7 @@ function showBoxOpen(b,it,dup){const R=RAR[it.r];
 const DEMO=[];
 let LB=[],lbRef=null,myLb=null;
 /* ---------- Firebase rebríček (appka mimo Claude) ---------- */
+const LB_HIDE=["u63009a909170303d01644c83"];
 const FB={pid:"fireup-46409",key:"AIzaSyDx4TwohgFxx31BCY182J3RTJLfRq2wFCE"};
 const FBU=()=>`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/lb`;
 let fbOn=false,fbT=null,fbPullAt=0,fbSig="";
@@ -1041,7 +1042,7 @@ async function fbSend(){const r=lbRow(),fields={};for(const k in r)fields[k]=fv(
   try{if(!S.name){const f=Object.assign({},fields);delete f.nick;const x=await send(f,true);if(x.ok)return}await send(fields,false)}catch(e){}}
 async function fbPull(force){if(!fbOn)return;if(!force&&Date.now()-fbPullAt<4000)return;fbPullAt=Date.now();
   try{const j=await (await fetch(`${FBU()}?pageSize=200&key=${FB.key}`)).json();const me=fbId();
-   LB=(j.documents||[]).map(d=>{const o={id:d.name.split("/").pop()};for(const k in (d.fields||{}))o[k]=pv(d.fields[k]);o.me=o.id===me;return o}).filter(o=>/^u/.test(o.id));
+   LB=(j.documents||[]).map(d=>{const o={id:d.name.split("/").pop()};for(const k in (d.fields||{}))o[k]=pv(d.fields[k]);o.me=o.id===me;return o}).filter(o=>/^u/.test(o.id)&&LB_HIDE.indexOf(o.id)<0);
    const mine=LB.find(o=>o.me);if(!S.name&&mine&&mine.nick&&mine.nick!=="Hráč"){S.name=mine.nick;save()}
    const sig=JSON.stringify(LB.map(o=>[o.id,o.nick,o.xp,o.wxp,o.wk,o.lv,o.streak,o.flame]));if(sig!==fbSig){fbSig=sig;if(view==="lb")render()}}catch(e){}}
 async function fbUnban(){if(!S.ban)return;try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/unban/${fbId()}?key=${FB.key}`);if(!r.ok)return;const j=await r.json();const at=+pv((j.fields||{}).at||{});if(at>(S.ban.at||0)){delete S.ban;S.dt=[];save();showBan();render()}}catch(e){}}
@@ -1869,7 +1870,7 @@ const fdS=v=>({stringValue:String(v)}),fdI=v=>({integerValue:String(Math.round(v
 function fdDoc(d){const f=d.fields||{},o={id:d.name.split("/").pop()};for(const k in f)o[k]=pv(f[k]);return o}
 async function fdQuery(sq){const r=await fetch(`${FDROOT()}:runQuery?key=${FB.key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:sq})});if(!r.ok)throw new Error("q"+r.status);const j=await r.json();return j.filter(x=>x.document).map(x=>fdDoc(x.document))}
 async function fdPull(force){if(fdBusy||(!force&&Date.now()-fdAt<25000))return;fdBusy=true;fdAt=Date.now();
- try{FEED=await fdQuery({from:[{collectionId:"feed"}],orderBy:[{field:{fieldPath:"at"},direction:"DESCENDING"}],limit:FD_LIM});
+ try{FEED=await fdQuery({from:[{collectionId:"feed"}],orderBy:[{field:{fieldPath:"at"},direction:"DESCENDING"}],limit:FD_LIM});FEED=FEED.filter(f=>LB_HIDE.indexOf(f.u)<0);
   const R={};if(FEED.length){const rs=await fdQuery({from:[{collectionId:"react"}],where:{fieldFilter:{field:{fieldPath:"p"},op:"IN",value:{arrayValue:{values:FEED.map(f=>fdS(f.id))}}}},limit:600});
    rs.forEach(o=>{if(o.p&&o.u)(R[o.p]=R[o.p]||{})[o.u]=o.r})}
   FREACT=R;fdErr="";fdLoaded=true;fdSync()}catch(e){fdErr="Feed sa teraz nedá načítať. Skús to o chvíľu."}
