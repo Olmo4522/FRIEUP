@@ -15,7 +15,7 @@
   function getAuth() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
   function setAuth(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
   function setSk(h, pin) {
-    Promise.all([sha("fireup-save|" + h + "|" + pin), sha("fireup-enc|" + h + "|" + pin)]).then(function (k) {
+    Promise.all([sha("fireup-save|" + h), sha("fireup-enc|" + h)]).then(function (k) {
       try { localStorage.setItem("fireup_sk", k[0]); localStorage.setItem("fireup_ek", k[1]); } catch (e) {}
       if (window.FireUpCloud) window.FireUpCloud.login();
     });
@@ -71,7 +71,7 @@
       '<div class="field"><label for="gEmail">Email</label><input class="inp" id="gEmail" type="email" autocomplete="email" inputmode="email" placeholder="tvoj@email.com"></div>' +
       '<div class="field"><label for="gPin">Nový PIN (4 až 6 číslic)</label><input class="inp pin" id="gPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>' +
       '<div class="field"><label for="gPin2">Zopakuj PIN</label><input class="inp pin" id="gPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>' +
-      '<p class="gerr"></p><button class="btn block" type="submit">Zaregistrovať sa</button></form>';
+      '<p class="gerr"></p><button class="btn block" type="submit">Zaregistrovať sa</button><p style="margin:0;text-align:center;color:var(--muted,#8b968a);font-size:12.5px;line-height:1.5">Máš FireUp na inom mobile? Zadaj ten istý email a progres sa načíta z tvojho účtu.</p></form>';
     gate.querySelector("#gReg").onsubmit = function (ev) {
       ev.preventDefault(); tap();
       var email = gate.querySelector("#gEmail").value.trim().toLowerCase();
