@@ -15,7 +15,4 @@ ball-red fl https://d8j0ntlcm91z4.cloudfront.net/user_3LyarCigjfSo0QQxXtokg0Xvf4
 ball-pine fl https://d8j0ntlcm91z4.cloudfront.net/user_3LyarCigjfSo0QQxXtokg0Xvf4y/hf_20261205_201356_97fbfe12-55f4-4ac5-b665-e32ae4036554.png
 ball-ice fl https://d8j0ntlcm91z4.cloudfront.net/user_3LyarCigjfSo0QQxXtokg0Xvf4y/hf_20261205_201355_f824e6b8-75a1-4790-b3f5-34f39f0355f1.png
 ball-gold fl https://d8j0ntlcm91z4.cloudfront.net/user_3LyarCigjfSo0QQxXtokg0Xvf4y/hf_20261205_201356_f51e08f3-b1f9-4d72-b82b-a1c96608779f.png
-bg-village vid https://d8j0ntlcm91z4.cloudfront.net/user_3LyarCigjfSo0QQxXtokg0Xvf4y/hf_20261205_201452_5f1f5c6d-ef1a-4a81-9931-c426e546045f.mp4
-bg-eve vid https://d8j0ntlcm91z4.cloudfront.net/user_3LyarCigjfSo0QQxXtokg0Xvf4y/hf_20261205_201451_386ff60a-cdbe-462c-93de-d67b9ccea03a.mp4
-fl-aurora-a vidfl https://d8j0ntlcm91z4.cloudfront.net/user_3LyarCigjfSo0QQxXtokg0Xvf4y/hf_20261205_201451_c4e5a842-f6cb-44c8-bbf9-0cda054a561a.mp4
-# rerun
+fl-snow-a vidfl https://d8j0ntlcm91z4.cloudfront.net/user_3LyarCigjfSo0QQxXtokg0Xvf4y/hf_20261205_201847_7b426daa-d466-4a42-97c7-ae985d380ccd.mp4
