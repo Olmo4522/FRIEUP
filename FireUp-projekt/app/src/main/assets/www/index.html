@@ -1776,19 +1776,20 @@ const _evHeader=header;header=function(){if(!evActive())return _evHeader();retur
 /* ===== ULOZENIE PROGRESU DO UCTU (email + PIN) ===== */
 const CU=k=>`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/saves/${k}?key=${FB.key}`;
 const cloudId=()=>{try{return localStorage.getItem("fireup_sk")||""}catch(e){return ""}};
-let cloudT=null,cloudBusy=false;
+let cloudT=null,cloudBusy=false,cloudReady=false;
 const b64e=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function cloudKeyObj(){let hx="";try{hx=localStorage.getItem("fireup_ek")||""}catch(e){}if(!hx)return null;return crypto.subtle.importKey("raw",new Uint8Array(hx.match(/../g).map(x=>parseInt(x,16))),"AES-GCM",false,["encrypt","decrypt"])}
 async function cloudEnc(str){const k=await cloudKeyObj();const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(str)));return b64e(iv)+"."+b64e(ct)}
 async function cloudDec(str){const k=await cloudKeyObj();const [a,b]=str.split(".");const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(a)},k,b64d(b));return new TextDecoder().decode(pt)}
-async function cloudSend(){const k=cloudId();if(!k||cloudBusy)return;cloudBusy=true;try{S.cloudAt=Date.now();lsSet();const data=await cloudEnc(JSON.stringify(S));
+async function cloudSend(){const k=cloudId();if(!k||cloudBusy||!cloudReady)return;cloudBusy=true;try{S.cloudAt=Date.now();lsSet();const data=await cloudEnc(JSON.stringify(S));
  const r=await fetch(CU(k),{method:"PATCH",headers:{"Content-Type":"application/json"},keepalive:data.length<60000,body:JSON.stringify({fields:{d:{stringValue:data},at:{integerValue:String(S.cloudAt)}}})});
  syncMode=r.ok?"uložené v účte":"zálohu do účtu sa nepodarilo uložiť"}catch(e){syncMode="zálohu do účtu sa nepodarilo uložiť"}cloudBusy=false}
 function cloudPush(now){if(!cloudId())return;clearTimeout(cloudT);if(now)cloudSend();else cloudT=setTimeout(cloudSend,1500)}
-async function cloudPull(){const k=cloudId();if(!k)return;try{const r=await fetch(CU(k));if(r.status===404){cloudPush(true);return}if(!r.ok)return;const j=await r.json(),f=j.fields||{};const at=+((f.at||{}).integerValue||0),d=(f.d||{}).stringValue;
- if(d&&at>(S.cloudAt||0)){const remote=JSON.parse(await cloudDec(d));S=remote;S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];S.cloudAt=at;lsSet();applySkin();syncMode="uložené v účte";ENTER=false;render();remSync();toast("Progres načítaný z tvojho účtu")}
- else if(!d||at<(S.cloudAt||0))cloudPush(true);else syncMode="uložené v účte"}catch(e){}}
+async function cloudPull(){const k=cloudId();if(!k)return;try{const r=await fetch(CU(k));if(r.status===404){cloudReady=true;S.cloudLinked=k;cloudPush(true);return}if(!r.ok)return;const j=await r.json(),f=j.fields||{};const at=+((f.at||{}).integerValue||0),d=(f.d||{}).stringValue;
+ const fresh=S.cloudLinked!==k;cloudReady=true;
+ if(d&&(fresh||at>(S.cloudAt||0))){const remote=JSON.parse(await cloudDec(d));S=remote;S.cloudLinked=k;S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];S.cloudAt=at;lsSet();applySkin();syncMode="uložené v účte";ENTER=false;render();remSync();toast("Progres načítaný z tvojho účtu")}
+ else{S.cloudLinked=k;if(!d||at<(S.cloudAt||0))cloudPush(true);else syncMode="uložené v účte"}}catch(e){}}
 window.FireUpCloud={login(){cloudPull()}};
 const _cloudSave=save;save=function(){_cloudSave();cloudPush();remSync()};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)cloudPush(true);else cloudPull()});
