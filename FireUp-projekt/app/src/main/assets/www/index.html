@@ -600,6 +600,19 @@ svg.fl.xvimgfl.xvmyth{filter:drop-shadow(0 0 12px rgba(160,220,255,.55)) drop-sh
 .xvfdadd{margin-left:auto;margin-right:8px;height:30px;padding:0 12px;border-radius:9px;font-size:12px;font-weight:700;color:var(--acc-ink,#08130a);background:var(--accent)}
 .xvfdlist{display:flex;flex-direction:column;gap:8px;width:100%}
 .pv.xvball{border:0!important;box-shadow:none!important;outline:0;background:none!important}
+.newsbox.xvnews{position:relative;isolation:isolate;overflow-x:hidden;background:linear-gradient(180deg,rgba(90,10,22,.97),rgba(14,20,34,.97) 38%,rgba(8,26,18,.97));border:1.5px solid rgba(255,211,90,.55);box-shadow:0 0 60px -12px rgba(255,90,90,.55),0 0 0 1px rgba(255,255,255,.06) inset}
+.xvnews::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 78% 10%,#fff,transparent),radial-gradient(1.4px 1.4px at 55% 30%,#fff,transparent),radial-gradient(1px 1px at 30% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 8% 80%,#fff,transparent),radial-gradient(1.4px 1.4px at 66% 88%,#fff,transparent);background-size:100% 340px;animation:xvnsnow 9s linear infinite;opacity:.7}
+@keyframes xvnsnow{to{background-position:0 340px}}
+.xvnews .nwfl{width:64px;height:64px;border:0;background:none}.xvnews .nwfl img{width:64px;height:64px;object-fit:contain;transform-origin:50% 6%;animation:xvswing 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(255,60,60,.5))}
+.xvnews .nweb{color:#ffd35a}
+.xvnews h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;font-size:26px;text-shadow:2px 2px 0 #c8102e,0 0 18px rgba(255,150,150,.45)}
+.xvnews .nwic{color:#2a0a05;background:linear-gradient(150deg,#fff3c4,#ffd35a 45%,#e2a92c);box-shadow:0 4px 14px -4px rgba(255,211,90,.6)}
+.xvnews .nwi:nth-child(3n+2) .nwic{background:linear-gradient(150deg,#ffd0d6,#ef4444 50%,#9f1239);color:#fff}
+.xvnews .nwi:nth-child(3n) .nwic{background:linear-gradient(150deg,#d1fae5,#22c55e 50%,#15803d);color:#052e16}
+.xvnews .nwi{border-top-color:rgba(255,255,255,.08)}
+.xvnews #nwOk{background:linear-gradient(180deg,#fff3c4,#ffd35a 45%,#e11d48);color:#2a0a05;box-shadow:0 4px 0 #7a0718}
+.xvnews .xvgar{position:absolute;left:0;right:0;top:0;height:16px;z-index:-1;pointer-events:none;background:radial-gradient(circle,#ff4d4d 0 3px,transparent 4px) 6px 6px/28px 16px,radial-gradient(circle,#ffd35a 0 3px,transparent 4px) 20px 9px/28px 16px;animation:xvtw 1.6s steps(2) infinite}
+@keyframes xvtw{50%{filter:hue-rotate(120deg) brightness(1.3)}}
 /* GTA 6 update banner */
 .bigupd{border:2px solid rgba(255,255,255,.9);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 10px 30px -12px #ff5e9e}
 .bigupd::before{inset:0;z-index:-1;animation:none;opacity:1;border-radius:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 100px bottom -8px/42px 58px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 134px bottom -14px/30px 44px}
@@ -1513,18 +1526,25 @@ const SHIELDI='<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6Z"/><path d
 const GIFTI='<path d="M3 10h18v11H3zM2 6h20v4H2zM12 6v15"/><path d="M12 6C10 2 6 2 6 4.5S10 6 12 6Zm0 0c2-4 6-4 6-1.5S14 6 12 6Z"/>';
 const SNOWI='<path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/>';
 const CALI='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 18h2"/>';
+const CAMI='<path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/>';
 const NEWS={
- en:{eyebrow:"CHRISTMAS EVENT",title:"Christmas in FireUp",ok:"Let's go",items:[
-  {i:SNOWI,t:"Christmas event until 6 Jan",d:"Tasks, perfect days and quests now give Christmas coins. You get 1000 as a gift right away. Spend them in the Shop."},
-  {i:CALI,t:"Advent calendar",d:"Every day until Christmas Eve one window opens. Complete at least 1 task that day to open it and get coins. On 24 Dec there is a mythic flame inside."},
-  {i:GIFTI,t:"Gift boxes and mythic skins",d:"Gingerbread, Ice and Star box with snowy backgrounds, Christmas flames and colors. Mythic ones have a full-screen opening animation."},
-  {i:FLI,t:"Falling snow",d:"Snow falls in the app during the event. You can turn it off at the bottom of the Christmas section in the Shop."}],
+ en:{eyebrow:"CHRISTMAS UPDATE",title:"Merry Christmas from FireUp",ok:"Let's go",items:[
+  {i:SNOWI,t:"Christmas event until 6 Jan",d:"Tasks, perfect days and quests give Christmas coins. You get 1000 as a gift right away. Snow falls in the app (you can turn it off in the Shop)."},
+  {i:CALI,t:"Advent calendar",d:"One window every day until Christmas Eve. Complete at least 1 task that day to open it. On 24 Dec there is a mythic flame inside."},
+  {i:GIFTI,t:"Gift boxes with auto-open",d:"Gingerbread, Ice and Star box. Tick Auto-open and the next box opens by itself until you run out of coins. It stops on a mythic."},
+  {i:FLI,t:"New 3D skins",d:"17 Christmas skins. Mythic backgrounds are alive (snow, smoke, glowing lights) and mythic flames really move."},
+  {i:BELLI,t:"Notifications",d:"FireUp now reminds you of unfinished quests, tasks and the advent window. Allow notifications when the app asks."},
+  {i:CLOUDI,t:"Progress saved to your email",d:"New phone? Sign up with the same email and all your progress loads back, even with a new PIN."},
+  {i:CAMI,t:"Task photos work",d:"Add a photo right after a task or later with + Add photo in the friends feed under the Leaderboard."}],
   link:"iPhone link"},
- sk:{eyebrow:"VIANOČNÝ EVENT",title:"Vianoce vo FireUp",ok:"Poďme na to",items:[
-  {i:SNOWI,t:"Vianočný event do 6. 1.",d:"Úlohy, perfektné dni a questy teraz dávajú vianočné coiny. Hneď dostaneš 1000 ako darček. Minieš ich v Obchode."},
-  {i:CALI,t:"Adventný kalendár",d:"Každý deň do Štedrého dňa sa otvorí jedno okienko. Splň v ten deň aspoň 1 úlohu, otvor ho a získaš coiny. 24. 12. je v ňom mýtický oheň."},
-  {i:GIFTI,t:"Darčekové boxy a mythic skiny",d:"Perníkový, Ľadový a Hviezdny box so zasneženými pozadiami, vianočnými ohňami a farbami. Mythic skiny majú animáciu otvárania na celú obrazovku."},
-  {i:FLI,t:"Padajúci sneh",d:"Počas eventu v appke padá sneh. Vypneš ho dole vo vianočnej časti Obchodu."}],
+ sk:{eyebrow:"VIANOČNÝ UPDATE",title:"Veselé Vianoce od FireUp",ok:"Poďme na to",items:[
+  {i:SNOWI,t:"Vianočný event do 6. 1.",d:"Úlohy, perfektné dni a questy dávajú vianočné coiny. Hneď dostaneš 1000 ako darček. V appke padá sneh (vypneš ho v Obchode)."},
+  {i:CALI,t:"Adventný kalendár",d:"Každý deň do Štedrého dňa jedno okienko. Otvoríš ho, keď v ten deň splníš aspoň 1 úlohu. 24. 12. je v ňom mýtický oheň."},
+  {i:GIFTI,t:"Darčekové boxy s auto-otváraním",d:"Perníkový, Ľadový a Hviezdny box. Zaškrtni Auto-otváranie a ďalší box sa otvorí sám, kým máš coiny. Pri mythic zastaví."},
+  {i:FLI,t:"Nové 3D skiny",d:"17 vianočných skinov. Mythic pozadia sú živé (sneh, dym, svetielka) a mythic ohne sa naozaj hýbu."},
+  {i:BELLI,t:"Upozornenia",d:"FireUp ti pripomenie nesplnené questy, úlohy aj adventné okienko. Keď sa appka spýta, povoľ upozornenia."},
+  {i:CLOUDI,t:"Progres uložený na emaile",d:"Nový mobil? Zaregistruj sa tým istým emailom a celý progres sa načíta späť, aj s novým PIN-om."},
+  {i:CAMI,t:"Fotky k úlohám fungujú",d:"Pridaj fotku hneď po úlohe alebo neskôr cez + Pridať fotku vo feede kamošov pod Rebríčkom."}],
   link:"Odkaz pre iPhone"}};
 const IOS_URL="https://olmo4522.github.io/FRIEUP/";
 function showNews(manual){
@@ -2156,6 +2176,8 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-fdadd]"))retur
  $("#layer").innerHTML=`<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Fotka k úlohe"><h2>Ku ktorej úlohe?</h2><div class="xvfdlist">${ts.map(t=>`<button type="button" class="btn ghost block" data-fdpick="${esc(t.id)}">${esc(t.name)}</button>`).join("")}</div><button type="button" class="btn ghost block" id="fdpX">Zrušiť</button></div></div>`;
  $("#fdpX").onclick=()=>closeLayer();$("#scrim").onclick=ev=>{if(ev.target.id==="scrim")closeLayer()};
  document.querySelectorAll("[data-fdpick]").forEach(b=>b.onclick=()=>{const t=ts.find(x=>x.id===b.dataset.fdpick);closeLayer();setTimeout(()=>fdAsk(t,k),250)})});
+/* vianocny vzhlad okna Co je nove */
+const _xvShowNews=showNews;showNews=function(m){_xvShowNews(m);if(NEWS_ID!=="2026-12-xmas")return;const nb=document.querySelector(".newsbox");if(!nb)return;nb.classList.add("xvnews");const fl=nb.querySelector(".nwfl");if(fl)fl.innerHTML=`<img src="xv/ball-red.webp" alt="" draggable="false">`;const g=document.createElement("i");g.className="xvgar";g.setAttribute("aria-hidden","true");nb.prepend(g)};
 window.SFX=SFX;window.closeLayer=closeLayer;S=lsGet()||seed();S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];if(!S.gift){S.gift=1;S.coinBonus=(S.coinBonus||0)+300;window.__gift=1}applySkin();if(!S.lv)S.lv=levelOf(totalXP()).L;
 render();connect();fbStart();showBan();maybeNews();if(window.__gift)setTimeout(()=>{toast("Darček k Big update: 300 mincí");coinFloat(innerWidth-90,40,300)},2600);else if(window.__all)setTimeout(()=>toast("Testovací režim: všetky skiny odomknuté"),2600);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=key(new Date());if(view==="today")render()}});
