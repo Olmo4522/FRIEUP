@@ -590,6 +590,16 @@ svg.fl.xvimgfl.xvmyth{filter:drop-shadow(0 0 12px rgba(160,220,255,.55)) drop-sh
 #xvbgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none;filter:brightness(.62) saturate(1.05)}
 @media (prefers-reduced-motion:reduce){.xvimgfl image,.xvball img{animation:none}}
 .pv.xvball{width:60px;height:60px;border-radius:0}
+.xvauto{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(6,14,32,.6);border:1px solid rgba(255,211,90,.35);cursor:pointer}
+.xvauto input{width:22px;height:22px;accent-color:#ffd35a;flex:none}
+.xvauto span{display:flex;flex-direction:column;gap:1px}.xvauto small{font-size:11.5px;color:var(--muted)}
+.xvautobar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,211,90,.12);border:1px solid rgba(255,211,90,.4);font:700 12px var(--f-mono);color:#ffe9a0}
+.xvautobar .btn{height:34px;padding:0 14px;font-size:13px}
+.xvnotif{align-items:center;text-align:center}.xvnotif p{margin:0;color:var(--muted);line-height:1.5}
+.xvni{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(var(--acc-rgb),.15);color:var(--accent)}.xvni svg{width:32px;height:32px}
+.xvfdadd{margin-left:auto;margin-right:8px;height:30px;padding:0 12px;border-radius:9px;font-size:12px;font-weight:700;color:var(--acc-ink,#08130a);background:var(--accent)}
+.xvfdlist{display:flex;flex-direction:column;gap:8px;width:100%}
+.pv.xvball{border:0!important;box-shadow:none!important;outline:0;background:none!important}
 /* GTA 6 update banner */
 .bigupd{border:2px solid rgba(255,255,255,.9);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 10px 30px -12px #ff5e9e}
 .bigupd::before{inset:0;z-index:-1;animation:none;opacity:1;border-radius:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 100px bottom -8px/42px 58px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 134px bottom -14px/30px 44px}
@@ -2072,7 +2082,13 @@ function showXvOpen(b,it,dup){const R=RAR[it.r],tier=it.r==="mythic"?3:(it.r==="
  const close=()=>{ov.classList.add("out");setTimeout(()=>{ov.remove();ENTER=false;render()},260)};
  ov.querySelector("#evoX").onclick=()=>{SFX.tap();close()};
  const eq=ov.querySelector("#evoEq");if(eq)eq.onclick=()=>{S.eq=S.eq||{};S.eq[it.cat]=it.id;save();applySkin();SFX.save();close();setTimeout(()=>toast("Nasadené: "+it.n),300)};
- const ag=ov.querySelector("#evoAg");if(ag){ag.disabled=xvCoins()<b.price;ag.onclick=()=>{SFX.tap();ov.remove();openXvBox(b.id)}}}
+ const ag=ov.querySelector("#evoAg");if(ag){ag.disabled=xvCoins()<b.price;ag.onclick=()=>{SFX.tap();ov.remove();openXvBox(b.id)}}
+ if(S.xvAuto){xvAutoN=(xvAutoN||0)+1;const info=ov.querySelector(".evo-info");const can=xvCoins()>=b.price&&tier<3&&xvActive();
+  const bar=document.createElement("div");bar.className="xvautobar";bar.innerHTML=can?`<span>Auto · ${xvAutoN}. box</span><button type="button" class="btn ghost" id="xvStop">Zastaviť</button>`:`<span>Auto zastavené${tier===3?": padol mythic!":" · "+xvAutoN+" boxov"}</span>`;info.appendChild(bar);
+  if(can){const t=setTimeout(()=>{if(!document.body.contains(ov))return;ov.remove();openXvBox(b.id)},T.info+1100);
+   bar.querySelector("#xvStop").onclick=()=>{clearTimeout(t);SFX.tap();xvAutoN=0;bar.innerHTML="<span>Auto zastavené</span>"};
+   ov.querySelector("#evoX").addEventListener("click",()=>{clearTimeout(t);xvAutoN=0})}else xvAutoN=0}}
+let xvAutoN=0;
 /* adventny kalendar: 7. – 24. 12. */
 function xvAdvDays(){const o=[];for(let d=fromKey(XV_FROM);key(d)<=XV_ADV_TO;d=addDays(d,1))o.push(key(d));return o}
 const XV_ADV_C=[300,400,500,350,600,450,800];
@@ -2091,6 +2107,7 @@ function xvAdvGrid(){const t=key(new Date());return `<div class="xvadv"><div cla
  <p class="note" style="text-align:left;margin:0">Každý deň do Štedrého dňa jedno okienko. Otvoríš ho, keď v ten deň splníš aspoň 1 úlohu. 24. 12. je v ňom mýtický oheň.</p>
  <div class="xvwins">${xvAdvDays().map(k=>{const s=xvAdvState(k),d=+k.slice(8),big=k===XV_ADV_TO;
   return `<button type="button" class="xvw ${s}${big?" big":""}${k===t?" today":""}" ${s==="ready"?`data-xvadv="${k}"`:"disabled"} aria-label="Okienko ${d}. decembra, ${({open:"otvorené",ready:"pripravené",todo:"splň dnes úlohu",miss:"zmeškané",lock:"zamknuté"})[s]}"><b>${d}</b>${s==="open"?`<small>+${xvAdvReward(k).c}</small>`:s==="ready"?`<i>${svg(XV_GIFT_IC,2)}</i>`:s==="todo"?"<small>1 úloha</small>":s==="miss"?"<small>zmeškané</small>":big?`<i>${svg(XV_GIFT_IC,2)}</i>`:""}</button>`}).join("")}</div></div>`}
+document.addEventListener("change",e=>{if(e.target.matches("[data-xvauto]")){S.xvAuto=e.target.checked;xvAutoN=0;save();SFX.tap()}});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-xvadv]");if(a&&!a.disabled){xvAdvOpen(a.dataset.xvadv);return}
  const b=e.target.closest("[data-xvbox]");if(b&&!b.disabled){SFX.tap();openXvBox(b.dataset.xvbox);return}
  if(e.target.closest("[data-xvsnow]")){SFX.tap();S.xvSnowOff=!S.xvSnowOff;save();xvSnow();ENTER=false;render()}});
@@ -2102,6 +2119,7 @@ function xvSection(){const c=xvCoins(),own=new Set(ownedIds()),rk={rare:0,epic:1
  <div class="evrow"><div class="evbal"><small>VIANOČNÉ COINY</small><b>${c}</b></div><div class="evbal" style="flex:1.3"><small>${pre?"ZAČÍNA ZA":"KONČÍ ZA"}</small><b data-xvcd>${xvCd()}</b></div></div></div>
  <p class="evearn">Úloha <b>+${XV_TASK}</b> · perfektný deň <b>+${XV_PERFECT}</b> · quest <b>${XV_QXP} za 1 XP</b> · darček <b>${XV_GIFT}</b></p>
  ${pre?"":xvAdvGrid()}
+ <label class="xvauto"><input type="checkbox" data-xvauto ${S.xvAuto?"checked":""}><span><b>Auto-otváranie</b><small>Po otvorení sa sám otvorí ďalší rovnaký box, kým máš coiny. Zastaví sa pri mythic.</small></span></label>
  <div class="evboxes">${XVBOXES.map(b=>`<div class="evbc" style="--bc:${b.col}"><div class="evart">${xvBoxSVG(b.col,b.c2)}</div><b>${b.n}</b><div class="evodds">${Object.keys(b.odds).map(r=>`<span class="${r==="mythic"?"my":""}" style="--rc:${RAR[r].c}">${RAR[r].n.slice(0,4)}. ${b.odds[r]}%</span>`).join("")}</div><button class="evbuy" data-xvbox="${b.id}" ${!xvActive()||c<b.price?"disabled":""}>${xvCoinSVG(16)}${b.price}</button></div>`).join("")}</div>
  <div class="evcol"><div class="row-between"><h3>Vianočná kolekcia</h3><span class="cnt">${items.filter(x=>own.has(x.id)).length}/${items.length}</span></div>
  <div class="skgrid">${items.map(x=>{const o=own.has(x.id),eq=SK(x.cat).id===x.id;return `<button class="skin${o?"":" locked"}${eq?" eq":""}${x.r==="mythic"?" myth":""}" style="--rc:${RAR[x.r].c}" ${o?`data-equip="${x.id}"`:"disabled"}><span class="sk-prev">${skinPreview(x)}</span><b>${x.n}</b><small>${eq?"Nasadené":RAR[x.r].n}</small><em class="skodd">${x.adv?"advent":(()=>{const v=XVBOXES.map(b=>xvOdd(b,x.r)).filter(Boolean);return v.length?"1/"+Math.min(...v):"–"})()}</em></button>`}).join("")}</div>
@@ -2115,6 +2133,28 @@ const _xvToday=renderToday;renderToday=function(){const h=_xvToday();if(!xvActiv
 function xvSnow(){let el=document.getElementById("xvsnow");const on=xvActive()&&!S.xvSnowOff&&!RM;if(!on){if(el)el.remove();return}if(el)return;el=document.createElement("div");el.id="xvsnow";el.setAttribute("aria-hidden","true");
  el.innerHTML=Array.from({length:34},(_,k)=>`<i style="left:${(k*97)%100}%;--s:${2+(k*7)%4}px;--d:${8+(k*13)%9}s;--dl:-${((k*1.7)%14).toFixed(1)}s;--x:${((k*29)%40)-20}px;--o:${(.35+((k*11)%6)/10).toFixed(2)}"></i>`).join("");document.body.appendChild(el)}
 setTimeout(xvSnow,50);setInterval(xvSnow,60000);
+/* notifikacie: questy a adventne okienko + jednorazova ziadost o povolenie */
+const _xvRemPlan=remPlan;remPlan=function(){const out=_xvRemPlan();if(S.notif===false)return out;const now=Date.now();let n=200;
+ for(let d=0;d<3;d++){const day=addDays(new Date(),d),k=key(day);let qs=[];try{qs=dailyQuests(k)||[]}catch(e){}
+  const left=qs.filter(q=>!q.done).length,at=new Date(day);at.setHours(17,0,0,0);
+  if(left&&+at>now)out.push({id:n++,at:+at,t:"FireUp · denné questy",b:`Máš ${left} ${pl(left,"nesplnený quest","nesplnené questy","nesplnených questov")}. Splň ${left===1?"ho":"ich"} a získaj XP${k>=XV_FROM&&k<=XV_TO?" aj vianočné coiny":""}.`});
+  if(k>=XV_FROM&&k<=XV_ADV_TO&&!(S.xvAdv||{})[k]){const a=new Date(day);a.setHours(12,0,0,0);if(+a>now)out.push({id:n++,at:+a,t:"FireUp · adventný kalendár",b:`Okienko ${+k.slice(8)}. decembra čaká. Splň dnes 1 úlohu a otvor ho.`})}}
+ return out.slice(0,60)};
+function xvAskNotif(){if(!NATIVE()||S.notifAsked||S.notif===false)return;let ok=true;try{ok=typeof FireUpNative.notifAllowed==="function"?FireUpNative.notifAllowed():true}catch(e){}if(ok){S.notifAsked=1;save();return}
+ let n=0;const t=setInterval(()=>{n++;if(n>240){clearInterval(t);return}if(document.getElementById("gate")||$("#layer").innerHTML.trim()||document.getElementById("evo"))return;clearInterval(t);
+  S.notifAsked=1;save();SFX.open();$("#layer").innerHTML=`<div class="scrim" id="scrim"><div class="sheet xvnotif" role="dialog" aria-modal="true" aria-label="Upozornenia"><div class="xvni">${svg('<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/>',2)}</div><h2>Zapnúť upozornenia?</h2><p>Pripomenieme ti úlohy v ich čase, nesplnené questy o 17:00, úlohy o 20:00 a adventné okienko.</p><div class="two"><button type="button" class="btn ghost" id="xvnNo">Neskôr</button><button type="button" class="btn" id="xvnOk">Zapnúť</button></div></div></div>`;
+  $("#xvnNo").onclick=()=>{SFX.tap();closeLayer()};$("#xvnOk").onclick=()=>{SFX.tap();S.notif=true;save();try{FireUpNative.askNotif()}catch(e){}closeLayer();setTimeout(remSync,1500)};
+  $("#scrim").onclick=e=>{if(e.target.id==="scrim")closeLayer()}},1000)}
+setTimeout(xvAskNotif,4000);
+/* fotka kedykolvek: tlacidlo vo feede pre dnes splnene ulohy */
+const _xvFdCard=fdCard;fdCard=function(){return _xvFdCard().replace('<h3>Fotky kamošov</h3>','<h3>Fotky kamošov</h3><button type="button" class="xvfdadd" data-fdadd>+ Pridať fotku</button>')};
+document.addEventListener("click",e=>{if(!e.target.closest("[data-fdadd]"))return;SFX.tap();const k=key(new Date());
+ const ts=tasksOn(k).filter(t=>isDone(t,k)&&!(S.fdMine||[]).some(m=>m.tid===t.id&&m.k===k));
+ if(!ts.length){toast(tasksOn(k).some(t=>isDone(t,k))?"Ku všetkým dnešným úlohám už fotku máš":"Najprv dnes splň úlohu");return}
+ if(ts.length===1){fdAsk(ts[0],k);return}
+ $("#layer").innerHTML=`<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="Fotka k úlohe"><h2>Ku ktorej úlohe?</h2><div class="xvfdlist">${ts.map(t=>`<button type="button" class="btn ghost block" data-fdpick="${esc(t.id)}">${esc(t.name)}</button>`).join("")}</div><button type="button" class="btn ghost block" id="fdpX">Zrušiť</button></div></div>`;
+ $("#fdpX").onclick=()=>closeLayer();$("#scrim").onclick=ev=>{if(ev.target.id==="scrim")closeLayer()};
+ document.querySelectorAll("[data-fdpick]").forEach(b=>b.onclick=()=>{const t=ts.find(x=>x.id===b.dataset.fdpick);closeLayer();setTimeout(()=>fdAsk(t,k),250)})});
 window.SFX=SFX;window.closeLayer=closeLayer;S=lsGet()||seed();S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];if(!S.gift){S.gift=1;S.coinBonus=(S.coinBonus||0)+300;window.__gift=1}applySkin();if(!S.lv)S.lv=levelOf(totalXP()).L;
 render();connect();fbStart();showBan();maybeNews();if(window.__gift)setTimeout(()=>{toast("Darček k Big update: 300 mincí");coinFloat(innerWidth-90,40,300)},2600);else if(window.__all)setTimeout(()=>toast("Testovací režim: všetky skiny odomknuté"),2600);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=key(new Date());if(view==="today")render()}});
