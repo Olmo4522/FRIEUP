@@ -21,7 +21,16 @@ for line in open("tools/xv-src.txt"):
     line=line.strip()
     if not line or line.startswith("#"): continue
     name,kind,url=line.split()
+    ext=".mp4" if kind=="vid" else ".webp"
+    if os.path.exists(os.path.join(OUT[0],name+ext)) and not kind.startswith("vid"): continue
     data=urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=120).read()
+    if kind=="vidfl":
+        open("/tmp/in.mp4","wb").write(data)
+        subprocess.run("rm -rf /tmp/fr && mkdir /tmp/fr",shell=True,check=True)
+        subprocess.run(["ffmpeg","-y","-i","/tmp/in.mp4","-t","5","-vf","fps=15,scale=256:256","/tmp/fr/%03d.png"],check=True)
+        fr=[alpha_from_black(Image.open("/tmp/fr/"+f)) for f in sorted(os.listdir("/tmp/fr"))]
+        b=io.BytesIO();fr[0].save(b,"WEBP",save_all=True,append_images=fr[1:],duration=67,loop=0,quality=70,method=4)
+        save(b.getvalue(),name+".webp");continue
     if kind=="vid":
         open("/tmp/in.mp4","wb").write(data)
         subprocess.run(["ffmpeg","-y","-i","/tmp/in.mp4","-vf","scale=540:-2,fps=24","-c:v","libx264","-preset","slow","-crf","30","-pix_fmt","yuv420p","-an","-movflags","+faststart","/tmp/out.mp4"],check=True)

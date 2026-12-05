@@ -579,6 +579,16 @@ svg.evmythfl .evf-body{animation:evflick .9s ease-in-out infinite}
 #xvsnow i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);box-shadow:0 0 4px rgba(255,255,255,.6);animation:xvfall var(--d) linear var(--dl) infinite}
 @keyframes xvfall{to{transform:translate(var(--x),calc(100vh + 24px))}}
 @media (prefers-reduced-motion:reduce){#xvsnow{display:none}.xvw.ready,.xvtoday.ready i{animation:none}}
+svg.fl.xvimgfl{overflow:visible;filter:drop-shadow(0 0 8px rgba(255,255,255,.16))}
+svg.fl.xvimgfl.xvmyth{filter:drop-shadow(0 0 12px rgba(160,220,255,.55)) drop-shadow(0 0 24px rgba(255,255,255,.2))}
+.xvimgfl image{transform-box:fill-box;transform-origin:50% 92%;animation:xvflick 2.2s ease-in-out infinite}
+.xvimgfl.xvanim image{animation:none}
+@keyframes xvflick{0%,100%{transform:scale(1,1)}30%{transform:scale(.985,1.035)}65%{transform:scale(1.012,.985)}}
+.xvball{display:grid;place-items:center;background:radial-gradient(circle at 50% 58%,rgba(255,255,255,.08),transparent 70%)}
+.xvball img{width:100%;height:100%;object-fit:contain;transform-origin:50% 6%;animation:xvswing 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+@keyframes xvswing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+#xvbgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none;filter:brightness(.62) saturate(1.05)}
+@media (prefers-reduced-motion:reduce){.xvimgfl image,.xvball img{animation:none}}
 /* GTA 6 update banner */
 .bigupd{border:2px solid rgba(255,255,255,.9);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 10px 30px -12px #ff5e9e}
 .bigupd::before{inset:0;z-index:-1;animation:none;opacity:1;border-radius:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 100px bottom -8px/42px 58px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 134px bottom -14px/30px 44px}
@@ -1987,54 +1997,44 @@ function xvBoxOpenSVG(c,c2){const i="xvo"+(xvU++);return `<svg class="evo-boxsvg
 <polygon class="evo-inner" points="14,78 56,68 148,80 106,92" fill="#fff"/><polygon class="evo-inner" points="14,78 56,68 148,80 106,92" fill="${c2}" filter="url(#${i}g)"/>
 ${xvGiftBody(i,c,c2)}
 <g class="evo-lid"><polygon points="12,70 56,59 150,72 106,84" fill="${c}"/><polygon points="12,70 56,59 150,72 106,84" fill="#fff" opacity=".22"/><polygon points="12,70 106,84 106,92 12,78" fill="${c}"/><polygon points="106,84 150,72 150,80 106,92" fill="${c}"/><polygon points="106,84 150,72 150,80 106,92" fill="#000" opacity=".38"/><polygon points="54,76.3 66,78 66,86 54,84.3" fill="${c2}"/><polygon points="52,76 95,65 107,66.5 64,77.8" fill="${c2}"/><polygon points="30,65.6 37,64 132,77 125,79" fill="${c2}"/><path d="M12 70q8-4 16-1t18-2 20 1 22 1 18 2 20-1 22 2" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>${xvBow(81,71,c2)}</g></svg>`}
-/* scenicke pozadia */
 function xvPine(x,y,h,col,snow){const w=h*.42;let s=`<rect x="${xvR(x-h*.03)}" y="${xvR(y-h*.12)}" width="${xvR(h*.06)}" height="${xvR(h*.12)}" fill="${col}"/>`;
  for(let k=0;k<4;k++){const ty=y-h*.12-k*h*.2,bw=w*(1-k*.2);s+=`<path d="M${xvR(x-bw)} ${xvR(ty)}L${x} ${xvR(ty-h*.36)}L${xvR(x+bw)} ${xvR(ty)}Z" fill="${col}"/>`;if(snow)s+=`<path d="M${xvR(x-bw*.55)} ${xvR(ty-h*.12)}L${x} ${xvR(ty-h*.36)}L${xvR(x+bw*.55)} ${xvR(ty-h*.12)}Q${x} ${xvR(ty-h*.06)} ${xvR(x-bw*.55)} ${xvR(ty-h*.12)}Z" fill="#eaf4ff" opacity=".85"/>`}
  return s}
-function xvHouse(x,y,w,h,wall,roof){const r=h*.55;return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${wall}"/><path d="M${x-4} ${y-h}L${x+w/2} ${xvR(y-h-r)}L${x+w+4} ${y-h}Z" fill="${roof}"/><path d="M${x-5} ${y-h+1}L${x+w/2} ${xvR(y-h-r-2)}L${x+w+5} ${y-h+1}L${x+w+1} ${y-h+4}L${x+w/2} ${xvR(y-h-r+3)}L${x-1} ${y-h+4}Z" fill="#f2f8ff"/><rect x="${xvR(x+w*.2)}" y="${xvR(y-h*.7)}" width="${xvR(w*.22)}" height="${xvR(h*.24)}" fill="#ffd27a"/><rect x="${xvR(x+w*.58)}" y="${xvR(y-h*.7)}" width="${xvR(w*.22)}" height="${xvR(h*.24)}" fill="#ffc35a"/><rect x="${xvR(x+w*.4)}" y="${xvR(y-h*.36)}" width="${xvR(w*.2)}" height="${xvR(h*.36)}" fill="#5a2a1a"/>`}
-const xvStars=n=>Array.from({length:n},(_,k)=>`<circle cx="${(k*67)%390}" cy="${(k*41)%330}" r="${(.6+(k%3)*.45).toFixed(2)}" fill="#fff" opacity="${(.35+(k%4)*.15).toFixed(2)}"/>`).join("");
-const xvSnowDots=(n,y0)=>Array.from({length:n},(_,k)=>`<circle cx="${(k*53)%390}" cy="${y0+((k*97)%(844-y0))}" r="${(1+(k%3)*.8).toFixed(1)}" fill="#fff" opacity="${(.4+(k%3)*.18).toFixed(2)}"/>`).join("");
-const XV_SCN_VILLAGE=evSvg(`<rect width="390" height="844" fill="url(#sk)"/>${xvStars(40)}<circle cx="300" cy="140" r="34" fill="#fff6d8" opacity=".95"/><circle cx="300" cy="140" r="70" fill="url(#mg)"/><path d="M0 560q90-40 200-10t190-20V844H0Z" fill="#c9dcf2"/>${xvPine(40,560,170,"#123b2c",1)}${xvPine(355,545,190,"#123b2c",1)}${xvHouse(70,640,70,60,"#7a3b2a","#4a1f1a")}${xvHouse(170,620,90,74,"#8a4a2e","#55241c")}${xvHouse(285,650,64,54,"#6e3424","#45201a")}<path d="M0 640q100-24 200-6t190-10V844H0Z" fill="#e8f1fb"/><g>${xvPine(150,700,120,"#0f3a2a",1)}${[0,1,2,3,4,5].map(k=>`<circle cx="${132+k*7}" cy="${640+k*9}" r="2.2" fill="${["#ff4d4d","#ffd35a","#7dd3fc"][k%3]}"/>`).join("")}<path d="M150 584l3 7 7 .5-5.5 4.5 2 7-6.5-4-6.5 4 2-7-5.5-4.5 7-.5z" fill="#ffd35a"/></g>${xvSnowDots(60,0)}`,`<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d24"/><stop offset=".55" stop-color="#1c2f66"/><stop offset=".8" stop-color="#4a6aa8"/></linearGradient><radialGradient id="mg"><stop offset="0" stop-color="#fff6d8" stop-opacity=".45"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>`);
-const XV_SCN_EVE=evSvg(`<rect width="390" height="844" fill="url(#bg)"/><rect x="40" y="90" width="150" height="230" rx="6" fill="#0b1638" stroke="#5a2e18" stroke-width="10"/><path d="M115 90v230M40 205h150" stroke="#5a2e18" stroke-width="7"/>${Array.from({length:14},(_,k)=>`<circle cx="${50+(k*37)%130}" cy="${100+(k*53)%210}" r="${1.2+(k%3)*.6}" fill="#fff" opacity=".8"/>`).join("")}<g>${xvPine(250,700,420,"#14532d",0)}${Array.from({length:22},(_,k)=>{const t=k/22,y=330+t*350,sp=(40+t*160)*((k%2)?1:-1)*.55;return `<circle cx="${xvR(250+sp*((k*7)%10)/10)}" cy="${xvR(y)}" r="${k%4?4:6}" fill="${["#ff4d4d","#ffd35a","#7dd3fc","#f472b6"][k%4]}"/>`}).join("")}<path d="M250 250l9 19 21 2-16 13 5 21-19-11-19 11 5-21-16-13 21-2z" fill="#ffd35a"/><circle cx="250" cy="282" r="44" fill="url(#st)"/></g><rect y="700" width="390" height="144" fill="#3a1a12"/><rect y="700" width="390" height="6" fill="#5a2a1a"/>${[[170,705,60,50,"#c8102e","#ffd35a"],[240,712,52,42,"#15803d","#fff"],[300,708,58,48,"#38bdf8","#ffd35a"],[95,712,48,40,"#a855f7","#fff"]].map(([x,y,w,h,c,r])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><rect x="${x+w/2-4}" y="${y}" width="8" height="${h}" fill="${r}"/><rect x="${x}" y="${y+h/2-3}" width="${w}" height="6" fill="${r}"/>`).join("")}`,`<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f14"/><stop offset=".6" stop-color="#6a1e1a"/><stop offset="1" stop-color="#2a0c0c"/></linearGradient><radialGradient id="st"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>`);
-const XV_SCN_AURORA=evSvg(`<rect width="390" height="844" fill="url(#sk)"/>${xvStars(50)}<g filter="url(#bl)" opacity=".9"><path d="M-20 260q100-90 210-30t220-60v90q-110 60-220 20t-210 40Z" fill="url(#au)"/><path d="M-20 340q120-60 220-20t200-50v60q-100 50-200 20t-220 30Z" fill="url(#au2)" opacity=".7"/></g><path d="M0 600q100-50 200-20t190-10V844H0Z" fill="#cfe2f5"/>${[20,70,120,280,330,375].map((x,k)=>xvPine(x,640+(k%2)*14,150+(k%3)*40,"#0a1f1a",1)).join("")}<path d="M0 660q120-20 200-4t190-6V844H0Z" fill="#eaf3fc"/>${xvSnowDots(30,400)}`,`<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03081a"/><stop offset=".6" stop-color="#0b1f3a"/><stop offset="1" stop-color="#1d4a6a"/></linearGradient><linearGradient id="au" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22c55e"/><stop offset=".5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="au2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a7f3d0"/><stop offset="1" stop-color="#22c55e"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="10"/></filter>`);
-const XV_SCN_SNOW=evSvg(`<rect width="390" height="844" fill="url(#sk)"/>${xvStars(30)}<path d="M0 620q110-60 220-20t170-20V844H0Z" fill="#9fb9db"/><path d="M0 690q100-30 210-8t180-12V844H0Z" fill="#dbe8f7"/>${xvSnowDots(70,0)}`,`<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a1c"/><stop offset=".7" stop-color="#14254f"/><stop offset="1" stop-color="#2c4a80"/></linearGradient>`);
+/* skiny z Higgsfieldu (stylizovane 3D), mythic su animovane */
+const XV_IMG=n=>"xv/"+n;
+const XV_OV2="linear-gradient(180deg,rgba(6,10,24,.38),rgba(6,10,24,.22) 35%,rgba(6,10,24,.55))";
+const xvBg=n=>XV_OV2+`,url('${XV_IMG(n)}.webp') center/cover no-repeat`;
 SKINS.push(
- {id:"xv-bg-snow",ev:1,xv:1,cat:"bg",n:"Zasnežená noc",r:"rare",base:"#0a1430",g:XV_OV+","+evUri(XV_SCN_SNOW)},
- {id:"xv-bg-lights",ev:1,xv:1,cat:"bg",n:"Vianočné svetielka",r:"epic",base:"#140808",g:"radial-gradient(45% 30% at 10% 5%,rgba(255,77,77,.45),transparent 70%),radial-gradient(45% 30% at 90% 25%,rgba(34,197,94,.4),transparent 70%),radial-gradient(50% 30% at 30% 70%,rgba(255,211,90,.35),transparent 70%),radial-gradient(45% 30% at 85% 95%,rgba(125,211,252,.35),transparent 70%)"},
- {id:"xv-bg-frost",ev:1,xv:1,cat:"bg",n:"Mrazivé ráno",r:"epic",base:"#0c2236",g:"radial-gradient(80% 45% at 50% -10%,rgba(224,247,255,.5),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(56,189,248,.35),transparent 70%),radial-gradient(60% 40% at 100% 80%,rgba(167,139,250,.25),transparent 70%)"},
- {id:"xv-bg-aurora",ev:1,xv:1,cat:"bg",n:"Polárna žiara",r:"legend",base:"#03081a",g:XV_OV+","+evUri(XV_SCN_AURORA)},
- {id:"xv-bg-village",ev:1,xv:1,cat:"bg",n:"Zasnežená dedinka",r:"mythic",base:"#070d24",g:XV_OV+","+evUri(XV_SCN_VILLAGE)},
- {id:"xv-bg-eve",ev:1,xv:1,cat:"bg",n:"Štedrý večer",r:"mythic",base:"#2a0c0c",g:XV_OV+","+evUri(XV_SCN_EVE)},
- {id:"xv-fl-ice",ev:1,xv:1,shape:"crystal",cat:"flame",n:"Mrazivý plameň",r:"rare",c:["#0369a1","#e0f7ff"],core:"#ffffff",halo:"rgba(125,211,252,.55)"},
- {id:"xv-fl-cane",ev:1,xv:1,shape:"royal",cat:"flame",n:"Cukrová palička",r:"epic",c:["#b91c1c","#fff1f2"],stops:["#b91c1c","#ef4444","#fecaca","#ffffff"],core:"#ffffff",halo:"rgba(248,113,113,.5)"},
- {id:"xv-fl-pine",ev:1,xv:1,shape:"wisp",cat:"flame",n:"Ihličie",r:"epic",c:["#15803d","#bbf7d0"],core:"#f0fdf4",halo:"rgba(74,222,128,.5)"},
- {id:"xv-fl-tree",ev:1,xv:1,xscene:"tree",cat:"flame",n:"Vianočný stromček",r:"legend"},
- {id:"xv-fl-village",ev:1,xv:1,xscene:"village",cat:"flame",n:"Snežiaca dedinka",r:"mythic"},
- {id:"xv-fl-aurora",ev:1,xv:1,xscene:"aurora",cat:"flame",n:"Polárny plameň",r:"mythic"},
- {id:"xv-fl-star",ev:1,xv:1,adv:1,xscene:"star",cat:"flame",n:"Betlehemská hviezda",r:"mythic"},
- {id:"xv-ac-red",ev:1,xv:1,cat:"accent",n:"Vianočná červená",r:"rare",hex:"#e11d48",hi:"#fecdd3",lo:"#9f1239",ink:"#2a0510",rgb:"225,29,72",pale:"#ffe4e6"},
- {id:"xv-ac-pine",ev:1,xv:1,cat:"accent",n:"Zelené ihličie",r:"epic",hex:"#22c55e",hi:"#bbf7d0",lo:"#15803d",ink:"#052e16",rgb:"34,197,94",pale:"#dcfce7"},
- {id:"xv-ac-ice",ev:1,xv:1,cat:"accent",n:"Ľadová modrá",r:"epic",hex:"#38bdf8",hi:"#e0f2fe",lo:"#0369a1",ink:"#082f49",rgb:"56,189,248",pale:"#e0f2fe"},
- {id:"xv-ac-gold",ev:1,xv:1,cat:"accent",n:"Zlatá hviezda",r:"legend",hex:"#f5c542",hi:"#fff3c4",lo:"#b8860b",ink:"#2a1d02",rgb:"245,197,66",pale:"#fff3c4"});
-/* vianocne scenicke ohne */
-let xvfU=0;
-function xvfScene(kind,anim){
- const hills=`<path d="M0 96q25-8 50-2t50-4V122H0Z" fill="#dbe8f7"/><path d="M0 104q30-6 55 0t45-2V122H0Z" fill="#f4f9ff"/>`;
- const fall=anim?Array.from({length:12},(_,k)=>{const x=8+((k*29)%84),d=(2+(k%4)*.5).toFixed(1),b=-(k*.37).toFixed(2);return `<circle cx="${x}" cy="-4" r="${(.8+(k%3)*.5).toFixed(1)}" fill="#fff"><animateTransform attributeName="transform" type="translate" values="0 0;${(k%5)-2} 120" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></circle>`}).join(""):"";
- const stars=[[18,30],[80,24],[66,44],[30,52],[88,58]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9" fill="#fff" opacity=".8"/>`).join("");
- if(kind==="tree")return stars+hills+xvPine(50,104,62,"#15803d",0)+[[44,74],[56,80],[40,88],[60,92],[50,64],[47,96]].map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="${["#ff4d4d","#ffd35a","#7dd3fc"][k%3]}"/>`).join("")+`<path d="M50 30l2.4 5 5.4.5-4 3.6 1.2 5.3-5-2.9-5 2.9 1.2-5.3-4-3.6 5.4-.5z" fill="#ffd35a"/>`+fall;
- if(kind==="village")return stars+`<circle cx="74" cy="40" r="7" fill="#fff6d8"/>`+hills+xvHouse(18,104,22,18,"#7a3b2a","#4a1f1a")+xvHouse(56,106,26,22,"#8a4a2e","#55241c")+xvPine(88,104,26,"#0f3a2a",1)+fall;
- if(kind==="aurora")return stars+`<path d="M-4 46q26-18 52-6t56-12v16q-28 14-56 4t-52 10Z" fill="#22c55e" opacity=".75">${anim?`<animate attributeName="opacity" values=".45;.9;.6;.85;.45" dur="3s" repeatCount="indefinite"/>`:""}</path><path d="M-4 60q30-12 56-2t52-10v12q-26 10-52 2t-56 8Z" fill="#2dd4bf" opacity=".55">${anim?`<animate attributeName="opacity" values=".3;.7;.4;.3" dur="2.4s" repeatCount="indefinite"/>`:""}</path>`+hills+xvPine(22,104,30,"#0a1f1a",1)+xvPine(78,106,36,"#0a1f1a",1)+fall;
- if(kind==="star")return stars+`<g transform="translate(50 52)"><circle r="22" fill="#ffd35a" opacity=".25"/><path d="M0-24L5-6 24 0 5 6 0 24-5 6-24 0-5-6Z" fill="#fff3c4"/><path d="M0-14L3-3 14 0 3 3 0 14-3 3-14 0-3-3Z" fill="#ffd35a" transform="rotate(45)"/>${anim?`<animateTransform attributeName="transform" type="scale" values="1;1.12;1" additive="sum" dur="1.6s" repeatCount="indefinite"/>`:""}</g><path d="M50 74L44 122h12Z" fill="#ffe9a0" opacity=".35"/>`+hills+fall;
- return stars+hills}
-function xvSceneFlame(f,cls){const i="xvf"+(xvfU++),myth=f.r==="mythic";
- const glow=f.xscene==="aurora"?"#22c55e":f.xscene==="star"?"#ffd35a":"#e11d48";
- const sparks=myth?Array.from({length:12},(_,k)=>{const x=14+((k*37)%72),dx=((k*13)%17)-8,d=(1.2+(k%5)*.25).toFixed(2),b=-(k*.23).toFixed(2),r=(1+(k%3)*.6).toFixed(1),c=k%3?"#ffffff":"#ffd35a";return `<circle cx="${x}" cy="${40+(k%4)*6}" r="${r}" fill="${c}"><animateTransform attributeName="transform" type="translate" values="0 0;${dx} -46" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></circle>`}).join(""):"";
- return `<svg class="fl evscenefl ${myth?"xvmythfl ":""}${cls}" style="--xg:${glow}" viewBox="-10 -14 120 140" aria-hidden="true"><defs><linearGradient id="${i}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b22"/><stop offset=".6" stop-color="#1c3270"/><stop offset="1" stop-color="#5a7fc0"/></linearGradient><clipPath id="${i}c"><path d="${EVF_IN}"/></clipPath><filter id="${i}g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${myth?5:3.5}"/></filter></defs>
- <path d="${EVF_OUT}" fill="${glow}" filter="url(#${i}g)" opacity="${myth?1:.8}">${myth?`<animate attributeName="opacity" values=".7;1;.8;1;.7" dur="1.2s" repeatCount="indefinite"/>`:""}</path>
- <g class="evf-body"><path d="${EVF_OUT}" fill="${glow}" stroke="#fff" stroke-opacity=".5" stroke-width="1"/><path d="${EVF_OUT}" fill="#fff" opacity=".18" transform="translate(50 117) scale(.86 .9) translate(-50 -117)"/>
- <g clip-path="url(#${i}c)"><rect x="0" y="0" width="100" height="120" fill="url(#${i}s)"/>${xvfScene(f.xscene,myth)}</g><path d="${EVF_IN}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".55"/></g>${sparks}</svg>`}
-const _xvFlameSVG=flameSVG;flameSVG=function(L,cls="",sk){const f=sk?skinById(sk):SK("flame");if(f&&f.xscene)return xvSceneFlame(f,cls);return _xvFlameSVG(L,cls,sk)};
+ {id:"xv-bg-snow",ev:1,xv:1,cat:"bg",n:"Zasnežená noc",r:"rare",base:"#0a1430",g:xvBg("bg-snow")},
+ {id:"xv-bg-lights",ev:1,xv:1,cat:"bg",n:"Vianočné svetielka",r:"epic",base:"#140808",g:xvBg("bg-lights")},
+ {id:"xv-bg-frost",ev:1,xv:1,cat:"bg",n:"Mrazivé okno",r:"epic",base:"#0c2236",g:xvBg("bg-frost")},
+ {id:"xv-bg-aurora",ev:1,xv:1,cat:"bg",n:"Polárna žiara",r:"legend",base:"#03081a",g:xvBg("bg-aurora")},
+ {id:"xv-bg-village",ev:1,xv:1,cat:"bg",n:"Horská chata",r:"mythic",base:"#070d24",g:xvBg("bg-village"),vid:"bg-village"},
+ {id:"xv-bg-eve",ev:1,xv:1,cat:"bg",n:"Štedrý večer",r:"mythic",base:"#2a0c0c",g:xvBg("bg-eve"),vid:"bg-eve"},
+ {id:"xv-fl-ice",ev:1,xv:1,img:"fl-ice",cat:"flame",n:"Mrazivý plameň",r:"rare"},
+ {id:"xv-fl-cane",ev:1,xv:1,img:"fl-cane",cat:"flame",n:"Cukrová palička",r:"epic"},
+ {id:"xv-fl-pine",ev:1,xv:1,img:"fl-pine",cat:"flame",n:"Ihličie",r:"epic"},
+ {id:"xv-fl-tree",ev:1,xv:1,img:"fl-lights",cat:"flame",n:"Vianočné svetlá",r:"legend"},
+ {id:"xv-fl-village",ev:1,xv:1,img:"fl-snow",anim:"fl-snow-a",cat:"flame",n:"Snehová búrka",r:"mythic"},
+ {id:"xv-fl-aurora",ev:1,xv:1,img:"fl-aurora",anim:"fl-aurora-a",cat:"flame",n:"Polárny plameň",r:"mythic"},
+ {id:"xv-fl-star",ev:1,xv:1,adv:1,img:"fl-star",cat:"flame",n:"Betlehemská hviezda",r:"mythic"},
+ {id:"xv-ac-red",ev:1,xv:1,ball:"ball-red",cat:"accent",n:"Vianočná červená",r:"rare",hex:"#e11d48",hi:"#fecdd3",lo:"#9f1239",ink:"#2a0510",rgb:"225,29,72",pale:"#ffe4e6"},
+ {id:"xv-ac-pine",ev:1,xv:1,ball:"ball-pine",cat:"accent",n:"Zelené ihličie",r:"epic",hex:"#22c55e",hi:"#bbf7d0",lo:"#15803d",ink:"#052e16",rgb:"34,197,94",pale:"#dcfce7"},
+ {id:"xv-ac-ice",ev:1,xv:1,ball:"ball-ice",cat:"accent",n:"Ľadová modrá",r:"epic",hex:"#38bdf8",hi:"#e0f2fe",lo:"#0369a1",ink:"#082f49",rgb:"56,189,248",pale:"#e0f2fe"},
+ {id:"xv-ac-gold",ev:1,xv:1,ball:"ball-gold",cat:"accent",n:"Zlatá hviezda",r:"legend",hex:"#f5c542",hi:"#fff3c4",lo:"#b8860b",ink:"#2a1d02",rgb:"245,197,66",pale:"#fff3c4"});
+/* ohen z obrazka: stale <svg class="fl">, aby sedeli vsetky velkosti v appke */
+function xvImgFlame(f,cls){const src=XV_IMG(f.anim||f.img)+".webp",myth=f.r==="mythic";
+ return `<svg class="fl xvimgfl${myth?" xvmyth":""}${f.anim?" xvanim":""} ${cls}" viewBox="0 0 100 100" aria-hidden="true"><image href="${src}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg>`}
+const _xvFlameSVG=flameSVG;flameSVG=function(L,cls="",sk){const f=sk?skinById(sk):SK("flame");if(f&&f.img)return xvImgFlame(f,cls);return _xvFlameSVG(L,cls,sk)};
+const _xvPrev=skinPreview;skinPreview=function(x,big){if(x.ball)return `<span class="pv pv-ac xvball"><img src="${XV_IMG(x.ball)}.webp" alt="" draggable="false"></span>`;return _xvPrev(x,big)};
+/* animovane pozadie (mythic): video za appkou */
+function xvBgVideo(){const b=SK("bg"),cur=document.getElementById("xvbgv");const want=b&&b.vid&&!RM?b.vid:null;
+ if(!want){if(cur)cur.remove();return}if(cur&&cur.dataset.v===want)return;if(cur)cur.remove();
+ const v=document.createElement("video");v.id="xvbgv";v.dataset.v=want;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");v.poster=XV_IMG(want)+".webp";v.src=XV_IMG(want)+".mp4";
+ document.body.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+const _xvApply=applySkin;applySkin=function(){const r=_xvApply.apply(this,arguments);try{xvBgVideo()}catch(e){}return r};
+document.addEventListener("visibilitychange",()=>{const v=document.getElementById("xvbgv");if(!v)return;if(document.hidden)v.pause();else{const p=v.play();if(p&&p.catch)p.catch(()=>{})}});
+setTimeout(()=>{try{xvBgVideo()}catch(e){}},60);
 /* coiny, boxy */
 const XVSK=()=>SKINS.filter(x=>x.xv);
 const XVBOXES=[{id:"xvb1",n:"Perníkový box",price:200,col:"#c8102e",c2:"#ffd35a",odds:{rare:83,epic:14,legend:2.5,mythic:.5}},{id:"xvb2",n:"Ľadový box",price:450,col:"#0ea5e9",c2:"#f0f9ff",odds:{rare:52,epic:38,legend:8,mythic:2}},{id:"xvb3",n:"Hviezdny box",price:700,col:"#15803d",c2:"#ffd35a",odds:{epic:65,legend:29,mythic:6}}];
