@@ -36,6 +36,17 @@ for line in open("tools/xv-src.txt"):
         subprocess.run(["ffmpeg","-y","-i","/tmp/in.mp4","-vf","scale=540:-2,fps=24","-c:v","libx264","-preset","slow","-crf","30","-pix_fmt","yuv420p","-an","-movflags","+faststart","/tmp/out.mp4"],check=True)
         save("/tmp/out.mp4",name+".mp4"); continue
     im=Image.open(io.BytesIO(data))
+    if kind=="badge":
+        from PIL import ImageDraw
+        im=im.convert("RGB")
+        a=np.asarray(im).astype(np.float32);m=a.max(axis=2)>24
+        ys,xs=np.where(m)
+        if len(xs):
+            cx,cy=(xs.min()+xs.max())/2,(ys.min()+ys.max())/2;r=max(xs.max()-xs.min(),ys.max()-ys.min())/2
+            im=im.crop((int(cx-r),int(cy-r),int(cx+r),int(cy+r)))
+        im=im.resize((320,320),Image.LANCZOS)
+        mk=Image.new("L",(1280,1280),0);ImageDraw.Draw(mk).ellipse((4,4,1276,1276),fill=255);mk=mk.resize((320,320),Image.LANCZOS)
+        im.putalpha(mk);b=io.BytesIO();im.save(b,"WEBP",quality=86,method=6);save(b.getvalue(),name+".webp");continue
     if kind=="bg":
         im=im.convert("RGB");im.thumbnail((720,1280),Image.LANCZOS)
         b=io.BytesIO();im.save(b,"WEBP",quality=78,method=6);save(b.getvalue(),name+".webp")
