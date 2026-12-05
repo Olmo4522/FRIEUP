@@ -27,9 +27,9 @@ for line in open("tools/xv-src.txt"):
     if kind=="vidfl":
         open("/tmp/in.mp4","wb").write(data)
         subprocess.run("rm -rf /tmp/fr && mkdir /tmp/fr",shell=True,check=True)
-        subprocess.run(["ffmpeg","-y","-i","/tmp/in.mp4","-t","5","-vf","fps=15,scale=256:256","/tmp/fr/%03d.png"],check=True)
+        subprocess.run(["ffmpeg","-y","-i","/tmp/in.mp4","-t","5","-vf","fps=12,scale=180:180","/tmp/fr/%03d.png"],check=True)
         fr=[alpha_from_black(Image.open("/tmp/fr/"+f)) for f in sorted(os.listdir("/tmp/fr"))]
-        b=io.BytesIO();fr[0].save(b,"WEBP",save_all=True,append_images=fr[1:],duration=67,loop=0,quality=70,method=4)
+        b=io.BytesIO();fr[0].save(b,"WEBP",save_all=True,append_images=fr[1:],duration=83,loop=0,quality=55,method=6)
         save(b.getvalue(),name+".webp");continue
     if kind=="vid":
         open("/tmp/in.mp4","wb").write(data)
