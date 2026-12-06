@@ -1,0 +1,22 @@
+name: XV assets
+on:
+  push:
+    branches: [xmas-event]
+    paths: [tools/xv-src.txt]
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install pillow numpy
+      - name: Fetch and convert
+        run: python3 tools/xv_assets.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add docs/xv FireUp-projekt/app/src/main/assets/www/xv
+          git commit -m "XV assets (auto)" || echo nothing
+          git push
