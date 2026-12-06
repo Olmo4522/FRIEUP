@@ -260,11 +260,12 @@ public class MainActivity extends Activity {
                 android.app.PendingIntent tap = android.app.PendingIntent.getActivity(c, 1, open, android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE);
                 String body = i.getStringExtra("b");
                 android.app.Notification n = new android.app.Notification.Builder(c, Reminders.CH)
-                        .setSmallIcon(R.drawable.ic_flame)
+                        .setSmallIcon(R.drawable.ic_notif)
+                        .setLargeIcon(android.graphics.BitmapFactory.decodeResource(c.getResources(), R.drawable.notif_big))
                         .setContentTitle(i.getStringExtra("t"))
                         .setContentText(body)
                         .setStyle(new android.app.Notification.BigTextStyle().bigText(body))
-                        .setColor(Color.parseColor("#3ee05a"))
+                        .setColor(Color.parseColor("#4aa8f0"))
                         .setAutoCancel(true)
                         .setContentIntent(tap)
                         .build();
