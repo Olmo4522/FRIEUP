@@ -617,6 +617,10 @@ svg.fl.xvimgfl.xvmyth{filter:drop-shadow(0 0 12px rgba(160,220,255,.55)) drop-sh
 .xvnews #nwOk{background:linear-gradient(180deg,#fff3c4,#ffd35a 45%,#e11d48);color:#2a0a05;box-shadow:0 4px 0 #7a0718}
 .xvnews .xvgar{position:absolute;left:0;right:0;top:0;height:16px;z-index:-1;pointer-events:none;background:radial-gradient(circle,#ff4d4d 0 3px,transparent 4px) 6px 6px/28px 16px,radial-gradient(circle,#ffd35a 0 3px,transparent 4px) 20px 9px/28px 16px;animation:xvtw 1.6s steps(2) infinite}
 @keyframes xvtw{50%{filter:hue-rotate(120deg) brightness(1.3)}}
+.newsbox{max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;position:relative}
+.newsbox #nwOk{position:sticky;bottom:0;z-index:3;flex:none;box-shadow:0 -10px 18px -6px rgba(0,0,0,.55)}
+.newsbox .nwx{position:sticky;top:0;align-self:flex-end;margin:-8px -8px -40px 0;z-index:4;width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25)}
+.newsbox .nwlang{margin-right:44px}
 /* GTA 6 update banner */
 .bigupd{border:2px solid rgba(255,255,255,.9);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 10px 30px -12px #ff5e9e}
 .bigupd::before{inset:0;z-index:-1;animation:none;opacity:1;border-radius:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 100px bottom -8px/42px 58px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 134px bottom -14px/30px 44px}
@@ -2191,6 +2195,12 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-fdadd]"))retur
  document.querySelectorAll("[data-fdpick]").forEach(b=>b.onclick=()=>{const t=ts.find(x=>x.id===b.dataset.fdpick);closeLayer();setTimeout(()=>fdAsk(t,k),250)})});
 /* vianocny vzhlad okna Co je nove */
 const _xvShowNews=showNews;showNews=function(m){_xvShowNews(m);if(NEWS_ID!=="2026-12-xmas")return;const nb=document.querySelector(".newsbox");if(!nb)return;nb.classList.add("xvnews");const fl=nb.querySelector(".nwfl");if(fl)fl.innerHTML=`<img src="xv/ball-red.webp" alt="" draggable="false">`;const g=document.createElement("i");g.className="xvgar";g.setAttribute("aria-hidden","true");nb.prepend(g)};
+/* iPhone: okno Co je nove sa musi dat vzdy zavriet */
+for(const k in SFX){const f=SFX[k];if(typeof f==="function")SFX[k]=function(){try{return f.apply(this,arguments)}catch(e){}}}
+const _xvShowNews2=showNews;showNews=function(m){try{_xvShowNews2(m)}catch(e){}const nb=document.querySelector(".newsbox");if(!nb)return;
+ const done=()=>{try{S.seenNews=NEWS_ID;save()}catch(e){}closeLayer();setTimeout(()=>{const l=$("#layer");if(l&&l.querySelector(".newsbox"))l.innerHTML=""},400)};
+ if(!nb.querySelector(".nwx")){const x=document.createElement("button");x.type="button";x.className="nwx";x.setAttribute("aria-label","Zavrieť");x.innerHTML="&times;";nb.prepend(x)}
+ nb.querySelectorAll(".nwx,#nwOk").forEach(b=>{b.onclick=done;b.addEventListener("touchend",ev=>{ev.preventDefault();done()},{passive:false})})};
 window.SFX=SFX;window.closeLayer=closeLayer;S=lsGet()||seed();S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];if(!S.gift){S.gift=1;S.coinBonus=(S.coinBonus||0)+300;window.__gift=1}applySkin();if(!S.lv)S.lv=levelOf(totalXP()).L;
 render();connect();fbStart();showBan();maybeNews();if(window.__gift)setTimeout(()=>{toast("Darček k Big update: 300 mincí");coinFloat(innerWidth-90,40,300)},2600);else if(window.__all)setTimeout(()=>toast("Testovací režim: všetky skiny odomknuté"),2600);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=key(new Date());if(view==="today")render()}});
