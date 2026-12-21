@@ -2221,6 +2221,8 @@ fdAsk=function(){};
 fdPost=function(){return Promise.reject(new Error("off"))};
 const _nfCard=fdCard;fdCard=function(){return _nfCard().replace(/<button type="button" class="xvfdadd" data-fdadd>[^<]*<\/button>/,"").replace(" Splň úlohu a pridaj prvú.","").replace(/<p class="note" style="text-align:left;margin:0">Fotka k úlohe je dobrovoľná:[\s\S]*?<\/p>/,"")};
 try{for(const l of ["sk","en"])if(NEWS[l]&&NEWS[l].items)NEWS[l].items=NEWS[l].items.filter(x=>x.i!==CAMI)}catch(e){}
+/* fotky: feed uplne skryty */
+fdCard=function(){return ""};fdPull=function(){return Promise.resolve()};
 window.SFX=SFX;window.closeLayer=closeLayer;S=lsGet()||seed();S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];if(!S.gift){S.gift=1;S.coinBonus=(S.coinBonus||0)+300;window.__gift=1}applySkin();if(!S.lv)S.lv=levelOf(totalXP()).L;
 render();connect();fbStart();showBan();maybeNews();if(window.__gift)setTimeout(()=>{toast("Darček k Big update: 300 mincí");coinFloat(innerWidth-90,40,300)},2600);else if(window.__all)setTimeout(()=>toast("Testovací režim: všetky skiny odomknuté"),2600);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=key(new Date());if(view==="today")render()}});
