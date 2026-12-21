@@ -2216,6 +2216,11 @@ setInterval(()=>{document.querySelectorAll("[data-xucd]").forEach(el=>el.innerHT
 function xuCard(big){if(Date.now()>=XU_AT)return "";return `<div class="xucard${big?" big":""}"><div class="xu-top"><span class="xu-ic">${svg('<path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16l-6.3 4.3 2.3-7-6-4.4h7.6Z"/>',2)}</span><span><small>NOVÝ UPDATE · ŠTEDRÝ DEŇ 15:00</small><b>Niečo veľké je na ceste</b></span></div><div class="xu-cd" data-xucd>${xuCd()}</div><p class="xu-hint">Malá rada od Santa: vianočné coiny teraz nerozhadzuj. Na Štedrý deň sa budú hodiť viac, než si myslíš.</p></div>`}
 const _xuToday=renderToday;renderToday=function(){const h=_xuToday(),c=xuCard(false);if(!c)return h;const i=h.indexOf('<div class="sec"');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
 const _xuShop=renderShop;renderShop=function(){const h=_xuShop(),c=xuCard(true);if(!c)return h;const i=h.indexOf('<p class="evearn">');return i<0?h:h.slice(0,i)+c+h.slice(i)};
+/* fotky: pridavanie vypnute (feed ostava na pozeranie) */
+fdAsk=function(){};
+fdPost=function(){return Promise.reject(new Error("off"))};
+const _nfCard=fdCard;fdCard=function(){return _nfCard().replace(/<button type="button" class="xvfdadd" data-fdadd>[^<]*<\/button>/,"").replace(" Splň úlohu a pridaj prvú.","").replace(/<p class="note" style="text-align:left;margin:0">Fotka k úlohe je dobrovoľná:[\s\S]*?<\/p>/,"")};
+try{for(const l of ["sk","en"])if(NEWS[l]&&NEWS[l].items)NEWS[l].items=NEWS[l].items.filter(x=>x.i!==CAMI)}catch(e){}
 window.SFX=SFX;window.closeLayer=closeLayer;S=lsGet()||seed();S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];if(!S.gift){S.gift=1;S.coinBonus=(S.coinBonus||0)+300;window.__gift=1}applySkin();if(!S.lv)S.lv=levelOf(totalXP()).L;
 render();connect();fbStart();showBan();maybeNews();if(window.__gift)setTimeout(()=>{toast("Darček k Big update: 300 mincí");coinFloat(innerWidth-90,40,300)},2600);else if(window.__all)setTimeout(()=>toast("Testovací režim: všetky skiny odomknuté"),2600);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=key(new Date());if(view==="today")render()}});
