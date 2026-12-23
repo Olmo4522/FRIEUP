@@ -2394,6 +2394,9 @@ const _wkToday=renderToday;renderToday=function(){let h=_wkToday();const today=n
  return h.replace(/<div class="week">[\s\S]*?<\/div>/,`${nav}<div class="week">${wk}</div>`)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-xewk]");if(!b)return;const d=+b.dataset.xewk;SFX.tap();xeWk=d===0?0:xeWk+d;
  const t=new Date();sel=xeWk===0?key(t):key(addDays(t,-wd(t)+7*xeWk));ENTER=false;render()});
+/* odban podla mena (Dano, 23. 12.) */
+function nameUnban(){try{const N={"dano":"d1223"};const n=String(S.name||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const c=N[n];if(c&&S.ban&&S.unbanName!==c){delete S.ban;S.dt=[];S.unbanName=c;save();showBan();render();return true}if(c&&!S.ban)return true}catch(e){}return false}
+{let k=0;const t=setInterval(()=>{if(nameUnban()||++k>150)clearInterval(t)},2000)}
 window.SFX=SFX;window.closeLayer=closeLayer;S=lsGet()||seed();S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];if(!S.gift){S.gift=1;S.coinBonus=(S.coinBonus||0)+300;window.__gift=1}applySkin();if(!S.lv)S.lv=levelOf(totalXP()).L;
 render();connect();fbStart();showBan();maybeNews();if(window.__gift)setTimeout(()=>{toast("Darček k Big update: 300 mincí");coinFloat(innerWidth-90,40,300)},2600);else if(window.__all)setTimeout(()=>toast("Testovací režim: všetky skiny odomknuté"),2600);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=key(new Date());if(view==="today")render()}});
