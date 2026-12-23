@@ -683,6 +683,39 @@ svg.xesfl{overflow:visible}
 .wkb{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:inherit}
 .wkb svg{width:18px;height:18px}
 .wkt{font:800 11px system-ui,sans-serif;color:#22c55e;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);border-radius:999px;padding:6px 10px}
+/* Elfovia vs Sobi + darceky */
+.tmcard{margin:10px 0;border-radius:20px;padding:12px 14px;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(10,12,30,.7) 45%,rgba(245,158,11,.16));border:1px solid rgba(255,255,255,.12);cursor:pointer}
+.tmcard.full{cursor:default}
+.tmhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.tmhead small{font:800 10px ui-monospace,monospace;letter-spacing:.14em;opacity:.75}
+.tmme{font-size:12px;font-weight:800;color:var(--tc);background:rgba(255,255,255,.06);border:1px solid var(--tc);border-radius:999px;padding:3px 9px}
+.tmvs{display:flex;align-items:center;gap:8px;margin:8px 0 6px}.tms{flex:1;display:flex;flex-direction:column;align-items:center}.tms i{font-style:normal;font-size:26px}.tms b{font-size:28px;font-family:var(--f-display,Anton,Impact,sans-serif);line-height:1}.tms small{font-size:11px;opacity:.7}
+.tms.elf b{color:#4ade80}.tms.sob b{color:#fbbf24}.tmx{font:900 13px system-ui;opacity:.6}
+.tmbar{height:10px;border-radius:999px;background:#f59e0b;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}.tmbar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#4ade80);border-right:2px solid #fff;transition:width .6s}
+.tmlead{margin:7px 0 0;font-size:12.5px;opacity:.85;text-align:center}
+.tmtops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.tmtops ol{list-style:none;margin:0;padding:8px;border-radius:12px;background:rgba(255,255,255,.04);font-size:12px}
+.tmtops li{display:flex;gap:6px;padding:2px 0}.tmtops li b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tmtops li em{font-style:normal;font-weight:800}.tmtops li.me b{color:var(--tc)}
+.tmrew{font-size:12px;opacity:.85;margin:8px 0 0;text-align:center;line-height:1.45}
+.tmpop{text-align:center;align-items:center}.tmpop small{font:800 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--tc)}.tmbig{font-size:84px;line-height:1;animation:tmpop .7s cubic-bezier(.2,1.6,.4,1)}
+.tmpop h2{margin:0;color:var(--tc)}.tmpop p{margin:0;color:var(--muted);line-height:1.5}
+@keyframes tmpop{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.gfbtn{display:block;width:100%;margin:0 0 12px;padding:12px;border-radius:16px;font:800 14px system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#b91c1c,#dc2626 50%,#15803d);border:1px solid rgba(255,255,255,.2);box-shadow:0 6px 20px rgba(220,38,38,.25)}
+.gfp{margin:0;color:var(--muted);line-height:1.45;font-size:14px}.gfl{font:800 10.5px ui-monospace,monospace;letter-spacing:.15em;opacity:.7}
+.gflist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}
+.gfwho{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:inherit;text-align:left}.gfwho b{flex:1}.gfwho small{opacity:.6}.gfwho .lbfl svg{width:30px;height:30px}
+.gfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.gfopt{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit}.gfopt b{font-size:14px}.gfopt small{font-size:11px;opacity:.7}
+.gfopt.bx{border-color:var(--bc);background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 30%,transparent),rgba(255,255,255,.03))}.gfopt[disabled]{opacity:.35}
+.gfrecv{text-align:center;align-items:center}.gfrecv small{font:800 11px ui-monospace,monospace;letter-spacing:.18em;color:#fbbf24}.gfrecv h2{margin:0}
+.gfbox{position:relative;width:130px;height:130px;background:none;border:0;animation:gfw 1.2s ease-in-out infinite}
+.gfbody{position:absolute;left:15px;right:15px;bottom:0;height:80px;border-radius:10px;background:linear-gradient(90deg,#991b1b,#dc2626 50%,#991b1b)}
+.gflid{position:absolute;left:8px;right:8px;top:24px;height:28px;border-radius:8px;background:linear-gradient(90deg,#b91c1c,#ef4444 50%,#b91c1c);z-index:2;transition:transform .6s cubic-bezier(.2,1.4,.4,1),opacity .6s}
+.gfrib{position:absolute;left:56px;width:18px;top:24px;bottom:0;background:linear-gradient(90deg,#b8860b,#ffd35a,#b8860b);z-index:3;transition:opacity .4s}
+.gfrib::before,.gfrib::after{content:"";position:absolute;top:-20px;width:30px;height:22px;border:5px solid #ffd35a;border-radius:50% 50% 0 50%}.gfrib::before{right:12px;transform:rotate(-20deg)}.gfrib::after{left:12px;transform:scaleX(-1) rotate(-20deg)}
+.gfbox.op{animation:none}.gfbox.op .gflid{transform:translateY(-90px) rotate(-25deg);opacity:0}.gfbox.op .gfrib{opacity:0}
+@keyframes gfw{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-3deg)}}
+.gfhint{margin:0;color:var(--muted);font-size:13px}
+.gfin{display:none;flex-direction:column;align-items:center;gap:4px}.gfin.on{display:flex;animation:tmpop .6s cubic-bezier(.2,1.6,.4,1)}.gfin b{font-size:28px}.gfin span{color:var(--muted);font-size:13px}
+.gfpend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px 12px;border-radius:16px;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35)}.gfpend b{width:100%}
 /* GTA 6 update banner */
 .bigupd{border:2px solid rgba(255,255,255,.9);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 10px 30px -12px #ff5e9e}
 .bigupd::before{inset:0;z-index:-1;animation:none;opacity:1;border-radius:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 100px bottom -8px/42px 58px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 134px bottom -14px/30px 44px}
@@ -1608,7 +1641,7 @@ const NEWS={
   {i:CAMI,t:"Task photos work",d:"Add a photo right after a task or later with + Add photo in the friends feed under the Leaderboard."}],
   link:"iPhone link"},
  sk:{eyebrow:"VIANOČNÝ UPDATE",title:"Veselé Vianoce od FireUp",ok:"Poďme na to",items:[
-  {i:SNOWI,t:"Vianočný event do 6. 1.",d:"Úlohy, perfektné dni a questy dávajú vianočné coiny. Hneď dostaneš 1000 ako darček. V appke padá sneh (vypneš ho v Obchode)."},
+  {i:SNOWI,t:"Vianočný event do 31. 12.",d:"Úlohy, perfektné dni a questy dávajú vianočné coiny. Hneď dostaneš 1000 ako darček. V appke padá sneh (vypneš ho v Obchode)."},
   {i:CALI,t:"Adventný kalendár",d:"Každý deň do Štedrého dňa jedno okienko. Otvoríš ho, keď v ten deň splníš aspoň 1 úlohu. 24. 12. je v ňom mýtický oheň."},
   {i:GIFTI,t:"Darčekové boxy s auto-otváraním",d:"Perníkový, Ľadový a Hviezdny box. Zaškrtni Auto-otváranie a ďalší box sa otvorí sám, kým máš coiny. Pri mythic zastaví."},
   {i:FLI,t:"Nové 3D skiny",d:"17 vianočných skinov. Mythic pozadia sú živé (sneh, dym, svetielka) a mythic ohne sa naozaj hýbu."},
@@ -2082,7 +2115,7 @@ function fdAsk(t,k){const old=document.getElementById("phask");if(old)old.remove
    try{await fdPost(t,k,data);close();SFX.quest();toast(left>0?`Fotka pridaná, +${FD_PH} XP`:"Fotka pridaná");ENTER=false;render()}catch(e){close();toast("Fotku sa nepodarilo nahrať")}};
   img.onerror=()=>{URL.revokeObjectURL(u);close();toast("Túto fotku sa nedá otvoriť")};img.src=u}}
 /* ===== VIANOCNY EVENT (7. 12. 2026 – 6. 1. 2027) ===== */
-const XV_START=Date.parse("2026-12-06T19:20:00+01:00"),XV_END=Date.parse("2027-01-06T23:59:59+01:00"),XV_FROM="2026-12-06",XV_TO="2027-01-06",XV_ADV_TO="2026-12-24";
+const XV_START=Date.parse("2026-12-06T19:20:00+01:00"),XV_END=Date.parse("2026-12-31T23:59:59+01:00"),XV_FROM="2026-12-06",XV_TO="2026-12-31",XV_ADV_TO="2026-12-24";
 const xvActive=()=>{const n=Date.now();return n>=XV_START&&n<=XV_END};
 const XV_TASK=500,XV_PERFECT=1000,XV_QXP=15,XV_GIFT=1000;
 let xvU=0;
@@ -2215,7 +2248,7 @@ function xvCd(){const s=Math.max(0,Math.floor(((Date.now()<XV_START?XV_START:XV_
 setInterval(()=>{document.querySelectorAll("[data-xvcd]").forEach(el=>el.textContent=xvCd())},1000);
 function xvSection(){const c=xvCoins(),own=new Set(ownedIds()),rk={rare:0,epic:1,legend:2,mythic:3};const items=[...XVSK()].sort((a,b)=>rk[b.r]-rk[a.r]);const pre=Date.now()<XV_START;
  const trees=`<svg class="evpalms xvtrees" viewBox="0 0 120 90" aria-hidden="true">${xvPine(70,92,70,"#0a1f1a",1)}${xvPine(100,94,50,"#0a1f1a",1)}</svg>`;
- return `<div class="xvsec"><div class="evhero xvhero">${trees}<div class="evh-top"><div class="evh-coin">${xvCoinSVG(74)}</div><div><small>${xvActive()?"VIANOČNÝ EVENT":pre?"UŽ ČOSKORO":"EVENT SKONČIL"}</small><h2>VIANOCE</h2><p>Vianočné coiny a skiny do 6. 1.</p></div></div>
+ return `<div class="xvsec"><div class="evhero xvhero">${trees}<div class="evh-top"><div class="evh-coin">${xvCoinSVG(74)}</div><div><small>${xvActive()?"VIANOČNÝ EVENT":pre?"UŽ ČOSKORO":"EVENT SKONČIL"}</small><h2>VIANOCE</h2><p>Vianočné coiny a skiny do 31. 12. Potom prepadnú!</p></div></div>
  <div class="evrow"><div class="evbal"><small>VIANOČNÉ COINY</small><b>${c}</b></div><div class="evbal" style="flex:1.3"><small>${pre?"ZAČÍNA ZA":"KONČÍ ZA"}</small><b data-xvcd>${xvCd()}</b></div></div></div>
  <p class="evearn">Úloha <b>+${XV_TASK}</b> · perfektný deň <b>+${XV_PERFECT}</b> · quest <b>${XV_QXP} za 1 XP</b> · darček <b>${XV_GIFT}</b></p>
  ${pre?"":xvAdvGrid()}
@@ -2339,7 +2372,7 @@ function xeSection(){if(!xeLive())return "";const k=XV_ADV_TO,opened=(S.xvAdv||{
  <button class="xebuy" data-xebox ${c<XE_PRICE?"disabled":""}>Otvoriť za ${XE_PRICE} ${xvCoinSVG(20)}</button></div>`}
 const _xeSec=xvSection;xvSection=function(){const h=_xeSec();const x=xeSection();if(!x)return h;const i=h.indexOf('<label class="xvauto">');return i<0?h+x:h.slice(0,i)+x+h.slice(i)};
 document.addEventListener("click",e=>{if(e.target.closest("[data-xebox]:not([disabled])")){SFX.tap();openXeBox()}});
-function openXeBox(){if(!xeLive()||!xeLeft()||xvCoins()<XE_PRICE||document.getElementById("xeo"))return;S.xvSpent=(S.xvSpent||0)+XE_PRICE;const e=xeRoll();let dup=0,it=null;
+function openXeBox(free){if(document.getElementById("xeo"))return;if(free!==true){if(!xeLive()||!xeLeft()||xvCoins()<XE_PRICE)return;S.xvSpent=(S.xvSpent||0)+XE_PRICE}else if(!xvActive())return;const e=xeRoll();let dup=0,it=null;
  if(e.c)S.xvBonus=(S.xvBonus||0)+e.c;else{it=skinById(e.id);if(ownedIds().includes(it.id)){dup=XE_PRICE*.25;S.xvBonus=(S.xvBonus||0)+dup}else S.owned=[...(S.owned||[]),it.id]}
  save();showXeOpen(e,it,dup)}
 function showXeOpen(e,it,dup){const ov=document.createElement("div");ov.id="xeo";ov.className="xeo";ov.innerHTML=`<canvas data-sfx="box" class="xeobx"></canvas><div class="xeorev"></div>`;document.body.appendChild(ov);
@@ -2397,6 +2430,94 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-xewk]");if
 /* odban podla mena (Dano, 23. 12.) */
 function nameUnban(){try{const N={"dano":"d1223"};const n=String(S.name||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const c=N[n];if(c&&S.ban&&S.unbanName!==c){delete S.ban;S.dt=[];S.unbanName=c;save();showBan();render();return true}if(c&&!S.ban)return true}catch(e){}return false}
 {let k=0;const t=setInterval(()=>{if(nameUnban()||++k>150)clearInterval(t)},2000)}
+/* ===== ELFOVIA vs SOBI + DAROK KAMOSOVI (od 24. 12. 15:00 do konca eventu 31. 12.) ===== */
+const tmLive=()=>Date.now()>=XE_AT&&Date.now()<=XV_END;
+const TMS={elf:{n:"Elfovia",one:"Elf",c:"#22c55e",ic:"🧝"},sob:{n:"Sobi",one:"Sob",c:"#f59e0b",ic:"🦌"}};
+let TEAM=[],tmAt=0,tmT=null;
+const TMU=()=>`${FDROOT()}/team`;
+function tmPoints(){let p=0;for(let d=fromKey("2026-12-24");key(d)<="2026-12-31";d=addDays(d,1)){const k=key(d);for(const t of tasksOn(k)){if(!isDone(t,k))continue;const ts=((S.ts||{})[k]||{})[t.id];if(ts&&ts<XE_AT)continue;p++}}return Math.min(4999,p)}
+function tmTot(){const me=fbId(),r={elf:{p:0,m:0,list:[]},sob:{p:0,m:0,list:[]}};
+ for(const d of TEAM){if(d.id===me||!r[d.t])continue;r[d.t].p+=+d.p||0;r[d.t].m++;r[d.t].list.push(d)}
+ if(S.team&&r[S.team]){const mp=tmPoints();r[S.team].p+=mp;r[S.team].m++;r[S.team].list.push({id:me,n:S.name||"Ty",p:mp,me:1})}
+ for(const k in r)r[k].list.sort((a,b)=>(+b.p||0)-(+a.p||0));return r}
+async function tmPull(){if(!tmLive())return;tmAt=Date.now();try{let out=[],tok="";for(let i=0;i<5;i++){const j=await (await fetch(`${TMU()}?pageSize=300&key=${FB.key}${tok?"&pageToken="+tok:""}`)).json();
+  out=out.concat((j.documents||[]).map(fdDoc));if(!j.nextPageToken)break;tok=j.nextPageToken}
+  TEAM=out.filter(o=>/^u/.test(o.id)&&LB_HIDE.indexOf(o.id)<0&&(o.t==="elf"||o.t==="sob"));if(view==="lb"||view==="today"){ENTER=false;render()}}catch(e){}}
+function tmPush(){if(!S.team||!tmLive())return;clearTimeout(tmT);tmT=setTimeout(async()=>{try{await fetch(`${TMU()}/${fbId()}?key=${FB.key}`,{method:"PATCH",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({fields:{t:fdS(S.team),p:fdI(tmPoints()),n:fdS((S.name||"Hráč").slice(0,30)),at:fdI(Date.now())}})})}catch(e){}},1500)}
+async function tmJoin(){if(S.team||!tmLive())return;await tmPull();const c={elf:0,sob:0};TEAM.forEach(d=>c[d.t]++);
+ S.team=c.elf<c.sob?"elf":c.sob<c.elf?"sob":(Math.random()<.5?"elf":"sob");save();tmPush();tmReveal()}
+function tmReveal(){const T=TMS[S.team];let n=0;const go=()=>{if(++n>120)return;if(document.getElementById("gate")||$("#layer").innerHTML.trim()||document.getElementById("evo")||document.getElementById("xeo"))return setTimeout(go,800);
+ SFX.lvl&&SFX.lvl();buzz([30,40,30]);$("#layer").innerHTML=`<div class="scrim lvup" id="scrim"><div class="sheet tmpop" role="dialog" aria-modal="true" aria-label="Tvoj tím" style="--tc:${T.c}"><small>ELFOVIA VS. SOBI</small><div class="tmbig">${T.ic}</div><h2>Si v tíme ${T.n}!</h2>
+ <p>Každá splnená úloha do 31. 12. dá tvojmu tímu 1 bod. O polnoci na Nový rok vyhráva tím s viac bodmi.</p><p class="tmrew">Každý z víťazného tímu si vyberie: <b>10 exkluzívnych truhlíc</b> alebo <b>24 h ban</b> pre jedného hráča z druhého tímu.</p>
+ <button type="button" class="btn block" id="tmOk">Ideme na to!</button></div></div>`;$("#tmOk").onclick=()=>{SFX.tap();closeLayer();ENTER=false;render()};
+ setTimeout(()=>{const b=document.querySelector(".tmbig");if(b){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,70,true,[T.c,"#ffffff","#ffd35a"])}},150)};go()}
+function tmCard(full){if(!tmLive()&&!(S.team&&Date.now()>XV_END))return "";if(!S.team)return "";const r=tmTot(),T=TMS[S.team],sum=Math.max(1,r.elf.p+r.sob.p),pe=Math.round(r.elf.p/sum*100);
+ const lead=r.elf.p===r.sob.p?"Remíza!":`Vedie ${r.elf.p>r.sob.p?TMS.elf.n:TMS.sob.n} o ${Math.abs(r.elf.p-r.sob.p)}`;
+ const top=k=>r[k].list.slice(0,3).map((d,i)=>`<li${d.me?' class="me"':""}><span>${i+1}.</span><b>${esc(d.n||"Hráč")}</b><em>${+d.p||0}</em></li>`).join("")||"<li><span></span><b>zatiaľ nikto</b><em></em></li>";
+ return `<div class="tmcard${full?" full":""}" data-tmgo style="--tc:${T.c}"><div class="tmhead"><small>ELFOVIA VS. SOBI · ${Date.now()>XV_END?"KONIEC":"do 1. 1. 0:00"}</small><span class="tmme">${T.ic} si ${T.one}</span></div>
+ <div class="tmvs"><div class="tms elf"><i>${TMS.elf.ic}</i><b>${r.elf.p}</b><small>${TMS.elf.n} · ${r.elf.m}</small></div><span class="tmx">VS</span><div class="tms sob"><i>${TMS.sob.ic}</i><b>${r.sob.p}</b><small>${TMS.sob.n} · ${r.sob.m}</small></div></div>
+ <div class="tmbar"><i style="width:${pe}%"></i></div><p class="tmlead">${lead} · ty si dal <b>${tmPoints()}</b> ${pl(tmPoints(),"bod","body","bodov")}</p>
+ ${full?`<div class="tmtops"><ol>${top("elf")}</ol><ol>${top("sob")}</ol></div><p class="tmrew">Víťazi si vyberú <b>10 exkluzívnych truhlíc</b> alebo <b>24 h ban</b> pre hráča z druhého tímu.</p>`:""}</div>`}
+document.addEventListener("click",e=>{if(e.target.closest("[data-tmgo]")&&view!=="lb"){SFX.tap();view="lb";ENTER=true;render();window.scrollTo(0,0)}});
+/* darcek kamosovi */
+const GFU=()=>`${FDROOT()}/gift`;
+function giftSheet(to){if(!tmLive())return;const others=LB.filter(r=>!r.me&&r.id);SFX.open&&SFX.open();
+ if(!to){$("#layer").innerHTML=`<div class="scrim" id="scrim"><div class="sheet gfsheet" role="dialog" aria-modal="true" aria-label="Darček kamošovi"><h2>🎁 Darček kamošovi</h2><p class="gfp">Komu pošleš darček? Príde mu pri ďalšom otvorení appky.</p>
+  <div class="gflist">${others.length?others.sort((a,b)=>String(a.nick).localeCompare(String(b.nick))).map(r=>`<button type="button" class="gfwho" data-gto="${esc(r.id)}"><span class="lbfl">${flameSVG(r.lv||1,"",r.flame||"fl-green")}</span><b>${esc(r.nick||"Hráč")}</b><small>LVL ${r.lv||1}</small></button>`).join(""):"<p class='gfp'>Rebríček sa ešte načítava…</p>"}</div>
+  <button type="button" class="btn ghost block" id="gfX">Zavrieť</button></div></div>`}
+ else{const r=others.find(x=>x.id===to);if(!r)return;const c=xvCoins();const bx=[...XVBOXES.map(b=>({id:b.id,n:b.n,p:b.price,col:b.col})),...(xeLeft()?[{id:"xeb",n:"Štedrovečerný box",p:XE_PRICE,col:"#7c3aed"}]:[])];
+  $("#layer").innerHTML=`<div class="scrim" id="scrim"><div class="sheet gfsheet" role="dialog" aria-modal="true" aria-label="Darček"><h2>🎁 Pre ${esc(r.nick||"Hráč")}</h2><p class="gfp">Máš <b>${c.toLocaleString("sk")}</b> vianočných coinov. Darček sa ti odpočíta hneď.</p>
+  <small class="gfl">COINY</small><div class="gfgrid">${[100,500,1000,2500,5000].map(v=>`<button type="button" class="gfopt" data-gsend="c:${v}" ${c<v?"disabled":""}>${xvCoinSVG(22)}<b>${v.toLocaleString("sk")}</b></button>`).join("")}</div>
+  <small class="gfl">ZAPLATENÝ BOX</small><div class="gfgrid">${bx.map(b=>`<button type="button" class="gfopt bx" style="--bc:${b.col}" data-gsend="b:${b.id}" ${c<b.p?"disabled":""}><b>${b.n}</b><small>${b.p} coinov</small></button>`).join("")}</div>
+  <button type="button" class="btn ghost block" id="gfX">Späť</button></div></div>`}
+ $("#gfX").onclick=()=>{SFX.tap();to?giftSheet():closeLayer()};$("#scrim").onclick=e=>{if(e.target.id==="scrim")closeLayer()}}
+document.addEventListener("click",e=>{const w=e.target.closest("[data-gto]");if(w){SFX.tap();giftSheet(w.dataset.gto);return}
+ if(e.target.closest("[data-gift]")){SFX.tap();giftSheet();return}
+ const s=e.target.closest("[data-gsend]:not([disabled])");if(s){const sh=document.querySelector(".gfsheet h2"),to=(document.querySelector(".gfsheet")||{}).dataset;giftSend(s.dataset.gsend,s)}});
+let gfTo=null;const _gfSheet=giftSheet;giftSheet=function(to){gfTo=to||null;return _gfSheet(to)};
+async function giftSend(v,btn){if(!gfTo||!tmLive())return;const [k,x]=v.split(":"),cost=k==="c"?+x:x==="xeb"?XE_PRICE:(XVBOXES.find(b=>b.id===x)||{}).price;if(!cost||xvCoins()<cost)return;
+ btn.disabled=true;const id="g"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),f={to:fdS(gfTo),from:fdS(fbId()),fn:fdS((S.name||"Hráč").slice(0,30)),at:fdI(Date.now())};if(k==="c")f.c=fdI(cost);else f.b=fdS(x);
+ try{const r=await fetch(`${GFU()}/${id}?key=${FB.key}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:f})});if(!r.ok)throw 0;
+  S.xvSpent=(S.xvSpent||0)+cost;save();SFX.quest&&SFX.quest();const bb=btn.getBoundingClientRect();burst(bb.left+bb.width/2,bb.top+bb.height/2,40,true,["#ffd35a","#ff4d4d","#22c55e","#ffffff"]);
+  const nm=(LB.find(r=>r.id===gfTo)||{}).nick||"kamoš";closeLayer();ENTER=false;render();setTimeout(()=>toast(`Darček odoslaný: ${esc(nm)}`),200)}
+ catch(e){btn.disabled=false;toast("Darček sa nepodarilo poslať, skús znova")}}
+let gfQ=[],gfBusy=false;
+async function giftPull(){if(!fbOn||Date.now()<XE_AT||Date.now()>XV_END+864e5)return;try{const me=fbId();
+ const res=await (await fetch(`${FDROOT()}:runQuery?key=${FB.key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:"gift"}],where:{fieldFilter:{field:{fieldPath:"to"},op:"EQUAL",value:{stringValue:me}}},limit:30}})})).json();
+ const got=new Set(S.gGot||[]);let ch=0;
+ for(const r of (Array.isArray(res)?res:[])){if(!r.document)continue;const d=fdDoc(r.document);fetch(`${GFU()}/${encodeURIComponent(d.id)}?key=${FB.key}`,{method:"DELETE"}).catch(()=>{});if(got.has(d.id))continue;
+  got.add(d.id);ch=1;if(d.c)S.xvBonus=(S.xvBonus||0)+Math.min(5000,+d.c||0);else if(d.b)S.gBox=[...(S.gBox||[]),d.b];gfQ.push(d)}
+ if(ch){S.gGot=[...got].slice(-300);save();giftShow()}}catch(e){}}
+function giftShow(){if(gfBusy||!gfQ.length)return;if(document.getElementById("gate")||$("#layer").innerHTML.trim()||document.getElementById("evo")||document.getElementById("xeo"))return setTimeout(giftShow,1500);
+ gfBusy=true;const d=gfQ.shift(),bx=d.b?(d.b==="xeb"?{n:"Štedrovečerný box"}:XVBOXES.find(b=>b.id===d.b)||{n:"Box"}):null;
+ $("#layer").innerHTML=`<div class="scrim lvup" id="scrim"><div class="sheet gfrecv" role="dialog" aria-modal="true" aria-label="Darček"><small>DARČEK OD KAMOŠA</small><h2>${esc(d.fn||"Kamoš")} ti poslal darček!</h2>
+ <button type="button" class="gfbox" id="gfOpen" aria-label="Rozbaliť darček"><span class="gflid"></span><span class="gfbody"></span><span class="gfrib"></span></button><p class="gfhint" id="gfHint">Ťukni a rozbaľ</p>
+ <div class="gfin" id="gfIn">${d.c?`${xvCoinSVG(70)}<b>+${(+d.c).toLocaleString("sk")}</b><span>vianočných coinov</span>`:`<b>${bx.n}</b><span>Box je zaplatený, otvor si ho.</span>`}</div>
+ <div class="two" id="gfBtns" style="display:none">${d.b?`<button class="btn ghost" id="gfLater">Neskôr</button><button class="btn" id="gfBox">Otvoriť box</button>`:`<button class="btn block" id="gfOk">Super!</button>`}</div></div></div>`;
+ const done=()=>{gfBusy=false;closeLayer();ENTER=false;render();setTimeout(giftShow,600)};
+ $("#gfOpen").onclick=()=>{const b=$("#gfOpen");if(b.classList.contains("op"))return;b.classList.add("op");SFX.quest&&SFX.quest();buzz([20,30,60]);const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,80,true,["#ffd35a","#ff4d4d","#22c55e","#ffffff"]);
+  $("#gfHint").style.display="none";$("#gfIn").classList.add("on");$("#gfBtns").style.display=""; if($("#gfOk"))$("#gfOk").onclick=done;if($("#gfLater"))$("#gfLater").onclick=done;if($("#gfBox"))$("#gfBox").onclick=()=>{gfBusy=false;closeLayer();gBoxOpen(d.b)}}}
+function gBoxOpen(id){const L=S.gBox||[],i=L.indexOf(id);if(i<0||!xvActive())return;S.gBox=L.slice(0,i).concat(L.slice(i+1));
+ if(id==="xeb"){save();openXeBox(true);return}const b=XVBOXES.find(x=>x.id===id);if(!b){save();return}const it=xvRoll(b);let dup=0;
+ if(ownedIds().includes(it.id)){dup=Math.round(b.price*.25);S.xvBonus=(S.xvBonus||0)+dup}else S.owned=[...(S.owned||[]),it.id];save();showXvOpen(b,it,dup)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-gbox]");if(b){SFX.tap();gBoxOpen(b.dataset.gbox)}});
+/* napojenie do appky */
+const _tgLB=renderLB;renderLB=function(){const h=_tgLB();if(!tmLive()&&!S.team)return h;const g=tmLive()?`<button type="button" class="gfbtn" data-gift>🎁 Poslať darček kamošovi</button>`:"";
+ return h.replace('<p class="h1">Rebríček</p>','<p class="h1">Rebríček</p>'+tmCard(true)+g)};
+const _tgToday=renderToday;renderToday=function(){const h=_tgToday();const c=tmCard(false);if(!c)return h;const i=h.indexOf('<div class="level">');return i<0?h:h.slice(0,i)+c+h.slice(i)};
+const _tgSec=xvSection;xvSection=function(){const h=_tgSec();const L=S.gBox||[];if(!L.length||!xvActive())return h;
+ const nm=id=>id==="xeb"?"Štedrovečerný box":(XVBOXES.find(b=>b.id===id)||{}).n||"Box";
+ const x=`<div class="gfpend"><b>🎁 Darované boxy</b>${L.map(id=>`<button type="button" class="btn sm" data-gbox="${esc(id)}">Otvoriť: ${nm(id)}</button>`).join("")}</div>`;
+ const i=h.indexOf('<div class="evboxes">');return i<0?h+x:h.slice(0,i)+x+h.slice(i)};
+const _tgSet=setLog;setLog=function(){const r=_tgSet.apply(this,arguments);try{tmPush()}catch(e){}return r};
+function tgTick(){if(Date.now()<XE_AT||Date.now()>XV_END+864e5)return;if(tmLive()){if(!S.team)tmJoin();else if(Date.now()-tmAt>55000&&!document.hidden&&(view==="lb"||view==="today"))tmPull()}if(!document.hidden)giftPull()}
+setTimeout(()=>{tgTick();if(S.team){tmPush();tmPull()}},4000);setInterval(tgTick,45000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(tgTick,800)});
+if(Date.now()<XE_AT&&XE_AT-Date.now()<2e9)setTimeout(tgTick,XE_AT-Date.now()+5000);
+XE_NEWS.sk.items.splice(2,0,{i:FLI,t:"Elfovia vs. Sobi",d:"Appka ťa pridá do jedného z dvoch tímov. Každá splnená úloha do 31. 12. je bod pre tvoj tím. Víťazi si vyberú 10 exkluzívnych truhlíc alebo 24 h ban pre hráča z druhého tímu."},{i:GIFTI,t:"Darček kamošovi",d:"V Rebríčku pošli kamošovi vianočné coiny alebo zaplatený box. Príde mu pri ďalšom otvorení appky."});
+XE_NEWS.sk.items.push({i:SNOWI,t:"Event končí 31. 12. o polnoci",d:"Vianočné coiny potom prepadnú, tak ich minieš. Na Nový rok štartuje nový event!"});
+XE_NEWS.en.items.splice(2,0,{i:FLI,t:"Elves vs. Reindeer",d:"You join one of two teams. Every task done until Dec 31 is a point for your team. Winners pick 10 exclusive chests or a 24 h ban for a player from the other team."},{i:GIFTI,t:"Gift a friend",d:"In the Leaderboard, send a friend Christmas coins or a paid box. They get it the next time they open the app."});
+XE_NEWS.en.items.push({i:SNOWI,t:"Event ends Dec 31 at midnight",d:"Christmas coins expire then, so spend them. A new event starts on New Year!"});
 window.SFX=SFX;window.closeLayer=closeLayer;S=lsGet()||seed();S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];if(!S.gift){S.gift=1;S.coinBonus=(S.coinBonus||0)+300;window.__gift=1}applySkin();if(!S.lv)S.lv=levelOf(totalXP()).L;
 render();connect();fbStart();showBan();maybeNews();if(window.__gift)setTimeout(()=>{toast("Darček k Big update: 300 mincí");coinFloat(innerWidth-90,40,300)},2600);else if(window.__all)setTimeout(()=>toast("Testovací režim: všetky skiny odomknuté"),2600);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=key(new Date());if(view==="today")render()}});
