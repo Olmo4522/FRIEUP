@@ -677,6 +677,12 @@ svg.xesfl{overflow:visible}
 .xedlnote{display:flex;gap:10px;align-items:center;margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;color:#d6d3e6}
 .xedlnote svg{width:20px;height:20px;flex:none;opacity:.8}
 .xedlock [data-hold],.xedlock [data-undo],.xedlock [data-inc],.xedlock [data-dec],.xedlock [data-item],.xedlock [data-li]{pointer-events:none;opacity:.35;filter:grayscale(1)}
+.wknav{display:flex;align-items:center;gap:8px;margin:0 0 -4px}
+.wknav span{flex:1;text-align:center;font-weight:800;font-size:14px;display:flex;flex-direction:column;line-height:1.2}
+.wknav span small{font-weight:600;font-size:11px;opacity:.6}
+.wkb{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:inherit}
+.wkb svg{width:18px;height:18px}
+.wkt{font:800 11px system-ui,sans-serif;color:#22c55e;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);border-radius:999px;padding:6px 10px}
 /* GTA 6 update banner */
 .bigupd{border:2px solid rgba(255,255,255,.9);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 10px 30px -12px #ff5e9e}
 .bigupd::before{inset:0;z-index:-1;animation:none;opacity:1;border-radius:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 100px bottom -8px/42px 58px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 134px bottom -14px/30px 44px}
@@ -2379,6 +2385,15 @@ const _xeToday2=renderToday;renderToday=function(){let h=_xeToday2();if(xeDayOk(
 const XE_LOCK_IC='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
 XE_NEWS.sk.items.push({i:CALI,t:"Úlohy len dnes a včera",d:"Splniť úlohu (a tým aj questy) môžeš už len v ten deň alebo deň potom. Staršie dni sú uzamknuté."});
 XE_NEWS.en.items.push({i:CALI,t:"Tasks only today and yesterday",d:"You can complete a task (and quests) only on its day or the day after. Older days are locked."});
+/* prepinanie tyzdnov v hornom pasiku (planovanie dalsieho tyzdna) */
+let xeWk=0;
+const _wkToday=renderToday;renderToday=function(){let h=_wkToday();const today=new Date(),mon=addDays(today,-wd(today)+7*xeWk),sun=addDays(mon,6);
+ let wk="";for(let i=0;i<7;i++){const d=addDays(mon,i),k=key(d),s=dayStat(k);wk+=`<button class="day${s.total?" has":""}${s.full?" full":""}${k===sel?" sel":""}${k===key(today)?" today":""}" data-day="${k}" aria-label="${DNL[i]} ${d.getDate()}"><small>${DN[i]}</small><b>${d.getDate()}</b><i></i></button>`}
+ const lab=mon.getMonth()===sun.getMonth()?`${mon.getDate()}.–${sun.getDate()}. ${MN[sun.getMonth()]}`:`${mon.getDate()}. ${MN[mon.getMonth()]} – ${sun.getDate()}. ${MN[sun.getMonth()]}`;
+ const nav=`<div class="wknav"><button type="button" class="wkb" data-xewk="-1" aria-label="Predchádzajúci týždeň">${svg('<path d="M15 6l-6 6 6 6"/>',2.4)}</button><span>${xeWk===0?"Tento týždeň":xeWk===1?"Budúci týždeň":xeWk===-1?"Minulý týždeň":lab}<small>${lab}</small></span>${xeWk?`<button type="button" class="wkt" data-xewk="0">Dnes</button>`:""}<button type="button" class="wkb" data-xewk="1" aria-label="Ďalší týždeň">${svg('<path d="M9 6l6 6-6 6"/>',2.4)}</button></div>`;
+ return h.replace(/<div class="week">[\s\S]*?<\/div>/,`${nav}<div class="week">${wk}</div>`)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-xewk]");if(!b)return;const d=+b.dataset.xewk;SFX.tap();xeWk=d===0?0:xeWk+d;
+ const t=new Date();sel=xeWk===0?key(t):key(addDays(t,-wd(t)+7*xeWk));ENTER=false;render()});
 window.SFX=SFX;window.closeLayer=closeLayer;S=lsGet()||seed();S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];if(!S.gift){S.gift=1;S.coinBonus=(S.coinBonus||0)+300;window.__gift=1}applySkin();if(!S.lv)S.lv=levelOf(totalXP()).L;
 render();connect();fbStart();showBan();maybeNews();if(window.__gift)setTimeout(()=>{toast("Darček k Big update: 300 mincí");coinFloat(innerWidth-90,40,300)},2600);else if(window.__all)setTimeout(()=>toast("Testovací režim: všetky skiny odomknuté"),2600);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=key(new Date());if(view==="today")render()}});
