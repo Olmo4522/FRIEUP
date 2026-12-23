@@ -716,6 +716,9 @@ svg.xesfl{overflow:visible}
 .gfhint{margin:0;color:var(--muted);font-size:13px}
 .gfin{display:none;flex-direction:column;align-items:center;gap:4px}.gfin.on{display:flex;animation:tmpop .6s cubic-bezier(.2,1.6,.4,1)}.gfin b{font-size:28px}.gfin span{color:var(--muted);font-size:13px}
 .gfpend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px 12px;border-radius:16px;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35)}.gfpend b{width:100%}
+.nycard{background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(10,8,30,.8) 55%,rgba(236,72,153,.2))!important;border-color:rgba(255,211,90,.35)!important}
+.rwopt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:13px 14px;border-radius:16px;text-align:left;color:inherit;background:linear-gradient(135deg,rgba(255,211,90,.18),rgba(255,255,255,.04));border:1px solid rgba(255,211,90,.45)}
+.rwopt b{font-size:15px}.tmpop .rwopt small{font:600 12px system-ui,sans-serif;letter-spacing:0;color:inherit;opacity:.75}.rwopt.ban{background:linear-gradient(135deg,rgba(239,68,68,.2),rgba(255,255,255,.04));border-color:rgba(239,68,68,.5)}
 /* GTA 6 update banner */
 .bigupd{border:2px solid rgba(255,255,255,.9);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 10px 30px -12px #ff5e9e}
 .bigupd::before{inset:0;z-index:-1;animation:none;opacity:1;border-radius:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 100px bottom -8px/42px 58px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath fill='%23170a24' d='M31 80c1-18 0-32-3-44l3-1c3 12 4 27 3 45z'/%3E%3Cpath fill='%23170a24' d='M30 36c-6-8-17-10-27-6 9-1 18 2 24 8zm0 0c2-9 11-15 22-14-9 2-16 7-19 15zm0 0c-9-3-20 0-25 8 7-5 16-7 23-5zm0 0c8-4 19-3 26 4-8-3-17-4-24-1zm0 0c-1-8 3-17 10-21-5 6-7 13-7 21z'/%3E%3C/svg%3E") no-repeat right 134px bottom -14px/30px 44px}
@@ -2451,8 +2454,8 @@ function tmReveal(){const T=TMS[S.team];let n=0;const go=()=>{if(++n>120)return;
  <p>Každá splnená úloha do 31. 12. dá tvojmu tímu 1 bod. O polnoci na Nový rok vyhráva tím s viac bodmi.</p><p class="tmrew">Každý z víťazného tímu si vyberie: <b>10 exkluzívnych truhlíc</b> alebo <b>24 h ban</b> pre jedného hráča z druhého tímu.</p>
  <button type="button" class="btn block" id="tmOk">Ideme na to!</button></div></div>`;$("#tmOk").onclick=()=>{SFX.tap();closeLayer();ENTER=false;render()};
  setTimeout(()=>{const b=document.querySelector(".tmbig");if(b){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,70,true,[T.c,"#ffffff","#ffd35a"])}},150)};go()}
-function tmCard(full){if(!tmLive()&&!(S.team&&Date.now()>XV_END))return "";if(!S.team)return "";const r=tmTot(),T=TMS[S.team],sum=Math.max(1,r.elf.p+r.sob.p),pe=Math.round(r.elf.p/sum*100);
- const lead=r.elf.p===r.sob.p?"Remíza!":`Vedie ${r.elf.p>r.sob.p?TMS.elf.n:TMS.sob.n} o ${Math.abs(r.elf.p-r.sob.p)}`;
+function tmCard(full){if(!S.team)return "";if(!tmLive()&&!(Date.now()>XV_END&&Date.now()<Date.parse("2027-01-08T00:00:00+01:00")))return "";const r=tmTot(),T=TMS[S.team],sum=Math.max(1,r.elf.p+r.sob.p),pe=Math.round(r.elf.p/sum*100);
+ const fin=Date.now()>XV_END,lead=r.elf.p===r.sob.p?"Remíza!":fin?`Vyhrali ${r.elf.p>r.sob.p?TMS.elf.n:TMS.sob.n}!`:`Vedie ${r.elf.p>r.sob.p?TMS.elf.n:TMS.sob.n} o ${Math.abs(r.elf.p-r.sob.p)}`;
  const top=k=>r[k].list.slice(0,3).map((d,i)=>`<li${d.me?' class="me"':""}><span>${i+1}.</span><b>${esc(d.n||"Hráč")}</b><em>${+d.p||0}</em></li>`).join("")||"<li><span></span><b>zatiaľ nikto</b><em></em></li>";
  return `<div class="tmcard${full?" full":""}" data-tmgo style="--tc:${T.c}"><div class="tmhead"><small>ELFOVIA VS. SOBI · ${Date.now()>XV_END?"KONIEC":"do 1. 1. 0:00"}</small><span class="tmme">${T.ic} si ${T.one}</span></div>
  <div class="tmvs"><div class="tms elf"><i>${TMS.elf.ic}</i><b>${r.elf.p}</b><small>${TMS.elf.n} · ${r.elf.m}</small></div><span class="tmx">VS</span><div class="tms sob"><i>${TMS.sob.ic}</i><b>${r.sob.p}</b><small>${TMS.sob.n} · ${r.sob.m}</small></div></div>
@@ -2518,6 +2521,47 @@ XE_NEWS.sk.items.splice(2,0,{i:FLI,t:"Elfovia vs. Sobi",d:"Appka ťa pridá do j
 XE_NEWS.sk.items.push({i:SNOWI,t:"Event končí 31. 12. o polnoci",d:"Vianočné coiny potom prepadnú, tak ich minieš. Na Nový rok štartuje nový event!"});
 XE_NEWS.en.items.splice(2,0,{i:FLI,t:"Elves vs. Reindeer",d:"You join one of two teams. Every task done until Dec 31 is a point for your team. Winners pick 10 exclusive chests or a 24 h ban for a player from the other team."},{i:GIFTI,t:"Gift a friend",d:"In the Leaderboard, send a friend Christmas coins or a paid box. They get it the next time they open the app."});
 XE_NEWS.en.items.push({i:SNOWI,t:"Event ends Dec 31 at midnight",d:"Christmas coins expire then, so spend them. A new event starts on New Year!"});
+/* ===== odpocet do Noveho roka + odmeny pre vitazny tim (1. 1. 2027 0:00) ===== */
+const NY_AT=Date.parse("2027-01-01T00:00:00+01:00"),TM_CLAIM_TO=Date.parse("2027-01-08T00:00:00+01:00");
+function nyCd(){const s=Math.max(0,Math.floor((NY_AT-Date.now())/1000)),p=n=>String(n).padStart(2,"0");return `<b>${Math.floor(s/86400)}</b><small>d</small><b>${p(Math.floor(s%86400/3600))}</b><small>h</small><b>${p(Math.floor(s%3600/60))}</b><small>m</small><b>${p(s%60)}</b><small>s</small>`}
+setInterval(()=>{document.querySelectorAll("[data-nycd]").forEach(el=>el.innerHTML=nyCd())},1000);
+function nyCard(big){const n=Date.now();if(n<XE_AT||n>=NY_AT)return "";return `<div class="xucard nycard${big?" big":""}"><div class="xu-top"><span class="xu-ic">${svg('<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/>',2)}</span><span><small>NOVÝ ROK · 1. 1. 0:00</small><b>Nový event je na ceste</b></span></div><div class="xu-cd" data-nycd>${nyCd()}</div><p class="xu-hint">O polnoci vianočný event končí a vianočné coiny prepadnú. Minieš ich, kým môžeš!</p></div>`}
+const _nyToday=renderToday;renderToday=function(){const h=_nyToday(),c=nyCard(false);if(!c)return h;const i=h.indexOf('<div class="sec"');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
+const _nyShop=renderShop;renderShop=function(){const h=_nyShop(),c=nyCard(true);if(!c)return h;const i=h.indexOf('<p class="evearn">');return i<0?h:h.slice(0,i)+c+h.slice(i)};
+if(Date.now()<NY_AT&&NY_AT-Date.now()<2e9)setTimeout(()=>{ENTER=false;render();if(!S.nyHi){S.nyHi=1;save();burst(innerWidth/2,innerHeight*.4,120,true,["#ffd35a","#ffffff","#f472b6","#38bdf8","#a78bfa"]);setTimeout(()=>burst(innerWidth*.25,innerHeight*.3,80,true,["#ffd35a","#ffffff"]),500);setTimeout(()=>burst(innerWidth*.75,innerHeight*.35,80,true,["#f472b6","#38bdf8"]),900);toast("Šťastný nový rok 2027!")}},NY_AT-Date.now()+600);
+/* tim: po skonceni stale stahuj vysledok (pre vyhodnotenie) */
+const _rwPull=tmPull;tmPull=async function(){if(tmLive())return _rwPull();if(Date.now()<XV_END||Date.now()>TM_CLAIM_TO)return;tmAt=Date.now();
+ try{let out=[],tok="";for(let i=0;i<5;i++){const j=await (await fetch(`${TMU()}?pageSize=300&key=${FB.key}${tok?"&pageToken="+tok:""}`)).json();out=out.concat((j.documents||[]).map(fdDoc));if(!j.nextPageToken)break;tok=j.nextPageToken}
+  TEAM=out.filter(o=>/^u/.test(o.id)&&LB_HIDE.indexOf(o.id)<0&&(o.t==="elf"||o.t==="sob"));if(view==="lb"||view==="today"){ENTER=false;render()}}catch(e){}};
+function tmWinner(){const r=tmTot();return r.elf.p===r.sob.p?"both":r.elf.p>r.sob.p?"elf":"sob"}
+/* 24 h ban od vitaza */
+const TBU=()=>`${FDROOT()}/tban`;
+async function tbanCheck(){if(!fbOn||Date.now()<NY_AT||Date.now()>TM_CLAIM_TO+864e5)return;try{const r=await fetch(`${TBU()}/${fbId()}?key=${FB.key}`);if(!r.ok)return;const d=fdDoc(await r.json());
+ const at=+d.at||0,until=+d.until||0;if(!until||until<=Date.now()||at<=(S.tbanAt||0))return;S.tbanAt=at;if(!S.ban||(!S.ban.perm&&S.ban.until<until)){S.ban={at,until:Math.min(until,at+864e5),tb:1,bn:String(d.bn||"Hráč").slice(0,30)}}save();showBan()}catch(e){}}
+const _rwShowBan=showBan;showBan=function(){_rwShowBan();const o=document.getElementById("banlock");if(!o||!S.ban||!S.ban.tb)return;const b=o.querySelector(".banbox b"),p=o.querySelector(".banbox p");
+ if(b)b.textContent="Appka je zamknutá na 24 hodín";if(p)p.textContent=`${S.ban.bn} z víťazného tímu si ako odmenu vybral ban pre teba. Ty za to nemôžeš, o 24 hodín si späť!`};
+/* vyber odmeny */
+function rwPick(){if(Date.now()<NY_AT||Date.now()>TM_CLAIM_TO||!S.team||S.tmRew)return;if(!TEAM.length){tmPull();return}
+ const w=tmWinner();if(w!=="both"&&w!==S.team){if(!S.tmLostSeen){S.tmLostSeen=1;save();toast(`Vyhrali ${TMS[w].n}. Nabudúce to dáte!`)}return}
+ if(document.getElementById("gate")||$("#layer").innerHTML.trim()||document.getElementById("evo")||document.getElementById("xeo")||document.getElementById("banlock"))return;
+ const T=TMS[S.team],r=tmTot();SFX.lvl&&SFX.lvl();buzz([40,40,40,40,120]);
+ $("#layer").innerHTML=`<div class="scrim lvup" id="scrim"><div class="sheet tmpop rwpop" role="dialog" aria-modal="true" aria-label="Odmena" style="--tc:${T.c}"><small>ELFOVIA VS. SOBI · VÝSLEDOK</small><div class="tmbig">${T.ic}</div>
+ <h2>${w==="both"?"Remíza! Vyhrali obaja":"Vyhrali "+T.n+"!"}</h2><p>${TMS.elf.n} ${r.elf.p} : ${r.sob.p} ${TMS.sob.n}. Vyber si odmenu:</p>
+ <button type="button" class="rwopt" data-rw="ch"><b>🎁 10 exkluzívnych truhlíc</b><small>Otvoríš ich v novoročnom evente</small></button>
+ <button type="button" class="rwopt ban" data-rw="ban"><b>⛔ 24 h ban pre súpera</b><small>Vyberieš hráča z druhého tímu, appka sa mu zamkne na 24 hodín</small></button></div></div>`;
+ setTimeout(()=>{const b=document.querySelector(".tmbig");if(b){const q=b.getBoundingClientRect();burst(q.left+q.width/2,q.top+q.height/2,90,true,[T.c,"#ffffff","#ffd35a"])}},150)}
+function rwBanList(){const opp=tmTot();const w=tmWinner(),other=w==="both"?(S.team==="elf"?"sob":"elf"):(S.team==="elf"?"sob":"elf");const L=opp[other].list.filter(d=>!d.me);
+ $("#layer").innerHTML=`<div class="scrim" id="scrim"><div class="sheet gfsheet" role="dialog" aria-modal="true" aria-label="Ban pre súpera"><h2>⛔ Koho zabanuješ na 24 h?</h2><p class="gfp">Hráči z tímu ${TMS[other].n}. Toto sa nedá vrátiť.</p>
+ <div class="gflist">${L.length?L.map(d=>`<button type="button" class="gfwho" data-rwban="${esc(d.id)}"><b>${esc(d.n||"Hráč")}</b><small>${+d.p||0} bodov</small></button>`).join(""):"<p class='gfp'>V druhom tíme nie je nikto. Vyber si radšej truhlice.</p>"}</div>
+ <button type="button" class="btn ghost block" id="rwBack">Späť</button></div></div>`;$("#rwBack").onclick=()=>{SFX.tap();closeLayer();setTimeout(rwPick,200)}}
+async function rwBan(id,btn){btn.disabled=true;const nm=((tmTot().elf.list.concat(tmTot().sob.list)).find(d=>d.id===id)||{}).n||"hráč";const now=Date.now();
+ try{const r=await fetch(`${TBU()}/${encodeURIComponent(id)}?key=${FB.key}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{by:fdS(fbId()),bn:fdS((S.name||"Hráč").slice(0,30)),at:fdI(now),until:fdI(now+864e5)}})});if(!r.ok)throw 0;
+  S.tmRew="ban:"+id;save();closeLayer();SFX.quest&&SFX.quest();toast(`${esc(nm)} má ban na 24 hodín`);ENTER=false;render()}catch(e){btn.disabled=false;toast("Nepodarilo sa, skús znova")}}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-rw]");if(o){SFX.tap();if(o.dataset.rw==="ch"){S.tmRew="ch";S.tmChests=(S.tmChests||0)+10;save();closeLayer();toast("10 exkluzívnych truhlíc čaká na teba v novoročnom evente");ENTER=false;render()}else{closeLayer();setTimeout(rwBanList,120)}return}
+ const b=e.target.closest("[data-rwban]");if(b){SFX.tap();rwBan(b.dataset.rwban,b)}});
+function rwTick(){if(Date.now()<NY_AT||Date.now()>TM_CLAIM_TO+864e5)return;tbanCheck();if(S.team&&!S.tmRew){if(Date.now()-tmAt>30000||!TEAM.length)tmPull().then(()=>setTimeout(rwPick,400));else rwPick()}}
+setTimeout(rwTick,5000);setInterval(rwTick,40000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(rwTick,1200)});
+if(Date.now()<NY_AT&&NY_AT-Date.now()<2e9)setTimeout(rwTick,NY_AT-Date.now()+20000);
 window.SFX=SFX;window.closeLayer=closeLayer;S=lsGet()||seed();S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];if(!S.gift){S.gift=1;S.coinBonus=(S.coinBonus||0)+300;window.__gift=1}applySkin();if(!S.lv)S.lv=levelOf(totalXP()).L;
 render();connect();fbStart();showBan();maybeNews();if(window.__gift)setTimeout(()=>{toast("Darček k Big update: 300 mincí");coinFloat(innerWidth-90,40,300)},2600);else if(window.__all)setTimeout(()=>toast("Testovací režim: všetky skiny odomknuté"),2600);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=key(new Date());if(view==="today")render()}});
