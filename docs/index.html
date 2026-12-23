@@ -1262,15 +1262,15 @@ function bestStreakAndPerfect(){let best=0,cur=0,perfect=0;const start=fromKey(e
   return{best,perfect}}
 function totalDone(){let n=0;for(const k in S.log)for(const t of S.tasks)if(isDone(t,k))n++;return n}
 
-/* ---------- anti-cheat: 5 úloh za 3 minúty = permaban ---------- */
-const BAN_N=10,BAN_WIN=300000,BAN_LEN=86400000;
+/* ---------- anti-cheat: 10 úloh za 5 minút = ban na 48 h ---------- */
+const BAN_N=10,BAN_WIN=300000,BAN_LEN=172800000;
 function speedCheck(t,k){const n=Date.now();S.dt=(S.dt||[]).filter(e=>n-e.t<=BAN_WIN);S.dt.push({t:n,k,id:t.id});
   if(S.dt.length>=BAN_N){S.dt.forEach(e=>{const x=find(e.id);if(S.log[e.k]){S.log[e.k][e.id]=x&&x.type==="list"?[]:x&&x.type==="count"?0:false}if(S.ts[e.k])delete S.ts[e.k][e.id]});
-    S.dt=[];S.ban={perm:1,at:n};S.xpCut=rawXP();S.spent=(S.spent||0)+coins();S.lv=levelOf(totalXP()).L;save();render();SFX.undo&&SFX.undo();buzz([60,40,60,40,120]);showBan();return true}
+    S.dt=[];S.ban={at:n,until:n+BAN_LEN};S.xpCut=rawXP();S.spent=(S.spent||0)+coins();S.lv=levelOf(totalXP()).L;save();render();SFX.undo&&SFX.undo();buzz([60,40,60,40,120]);showBan();return true}
   return false}
 function showBan(){if(!S.ban||(!S.ban.perm&&S.ban.until<=Date.now())){if(S.ban){delete S.ban;save()}const o=document.getElementById("banlock");if(o)o.remove();return}
   let o=document.getElementById("banlock");if(!o){o=document.createElement("div");o.id="banlock";o.setAttribute("role","alertdialog");o.setAttribute("aria-modal","true");
-   o.innerHTML=`<div class="banbox"><span class="banic">${svg('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',2.2)}</span><small>BAN</small><b>Appka je zamknutá natrvalo</b><p>Úlohy neplníš naozaj, len ich odklikávaš. To nie je disciplína.</p><div class="bancd" data-bancd>--:--:--</div><small class="banlbl">do odomknutia</small></div>`;
+   o.innerHTML=`<div class="banbox"><span class="banic">${svg('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',2.2)}</span><small>BAN</small><b>${S.ban.perm?"Appka je zamknutá natrvalo":"Appka je zamknutá na 48 hodín"}</b><p>Úlohy neplníš naozaj, len ich odklikávaš. To nie je disciplína.</p><div class="bancd" data-bancd>--:--:--</div><small class="banlbl">do odomknutia</small></div>`;
    document.body.appendChild(o);applyLang&&applyLang()}
   const el=o.querySelector("[data-bancd]");if(S.ban.perm){el.textContent="PERMABAN";el.classList.add("perm");const l=o.querySelector(".banlbl");if(l)l.remove();return}
   const s=Math.max(0,Math.ceil((S.ban.until-Date.now())/1000));el.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":");
