@@ -2335,7 +2335,7 @@ const _xeEarned=xvEarned;xvEarned=function(){return _xeEarned()+Object.keys(S.xe
 const _xeRaw=rawXP;rawXP=function(){return _xeRaw()+Object.keys(S.xeX||{}).length*XP_TASK*.1};
 /* okienko 24: od 15:00 a po 10 splnenych ulohach */
 const xeDone=k=>tasksOn(k).filter(t=>isDone(t,k)).length;
-const _xeAdvState=xvAdvState;xvAdvState=function(k){if(k!==XV_ADV_TO)return _xeAdvState(k);if((S.xvAdv||{})[k])return "open";const t=key(new Date());if(k>t)return "lock";
+const _xeAdvState=xvAdvState;xvAdvState=function(k){if(k!==XV_ADV_TO)return _xeAdvState(k);if((S.xvAdv||{})[k]&&S.xeBoxAt)return "open";const t=key(new Date());if(k>t)return "lock";
  if(Date.now()<XE_AT)return "soon";if(xeDone(k)>=XE_NEED)return "ready";return k===t?"todo":"miss"};
 const _xeGrid=xvAdvGrid;xvAdvGrid=function(){let h=_xeGrid();const k=XV_ADV_TO,s=xvAdvState(k),d=xeDone(k);
  const lab=s==="open"?"<small>+100k</small>":s==="ready"?`<i>${svg(XV_GIFT_IC,2)}</i><small>otvor!</small>`:s==="soon"?"<small>od 15:00</small>":s==="todo"?`<small>${Math.min(d,XE_NEED)}/${XE_NEED} úloh</small>`:s==="miss"?"<small>zmeškané</small>":`<i>${svg(XV_GIFT_IC,2)}</i>`;
@@ -2365,7 +2365,7 @@ const xePct=n=>String(n).replace(".",",")+" %";
 function xeRoll(){let r=Math.random()*100;for(const e of XE_TAB){if(r<e.w)return e;r-=e.w}return XE_TAB[XE_TAB.length-1]}
 function xeCd(){const s=Math.floor(xeLeft()/1000),p=n=>String(n).padStart(2,"0");return `${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}
 setInterval(()=>{document.querySelectorAll("[data-xecd]").forEach(el=>el.textContent=xeCd())},1000);
-function xeSection(){if(!xeLive())return "";const k=XV_ADV_TO,opened=(S.xvAdv||{})[k];
+function xeSection(){if(!xeLive())return "";const k=XV_ADV_TO,opened=(S.xvAdv||{})[k]&&S.xeBoxAt;
  if(!opened)return `<div class="xebox xelocked"><span class="xelim">SECRET · LEN NA ŠTEDRÝ DEŇ</span><h3>Štedrovečerný box</h3><canvas data-sfx="box" class="xebx sm"></canvas><p>Otvor 24. okienko adventného kalendára (${XE_NEED} splnených úloh) a odomkneš ho na 24 hodín. Padajú z neho Secret skiny!</p></div>`;
  if(!xeLeft())return "";const c=xvCoins(),ic={flame:"🔥",bg:"🖼️",accent:"🎨"};
  const groups=["secret","mythic","legend","epic","rare"].map(r=>{const es=XE_TAB.filter(e=>e.r===r),tot=Math.round(es.reduce((a,e)=>a+e.w,0)*100)/100;
