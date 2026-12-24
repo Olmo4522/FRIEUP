@@ -313,7 +313,7 @@ function boxStep(dt){const B=box,g=B.cv.getContext("2d");B.t+=dt;const t=B.t;g.s
  g.globalCompositeOperation="source-over";g.globalAlpha=1;
  if(burst>.9&&B.onOpen){const f=B.onOpen;B.onOpen=null;f()}
  if(burst>2.6){B.op=-1;B.bursted=0}}
-box.open=function(cb){if(box.op>=0)return;box.op=0;box.bursted=0;box.onOpen=cb||null};
+box.open=function(cb){box.op=0;box.bursted=0;box.parts=[];box.onOpen=cb||null};
 
 /* ============ SECRET HATCH (filmove odhalenie, inspirovane gargantuan hatch) ============ */
 const hatch={on:false,t:0,kind:"flame",name:"",bonus:"",done:null,cv:null,bolts:[],bt:0,parts:[],conf:[],stars:[],shown:false};
@@ -400,6 +400,6 @@ function loop(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
    const s=Math.max(w/BW,h/BH);g.drawImage(bg.cv,(w-BW*s)/2,(h-BH*s)/2,BW*s,BH*s)})}}
  if(hatch.on)hatchStep(dt||.016);
  requestAnimationFrame(loop)}
-if(!RM)requestAnimationFrame(loop);else{flameStep(.5);bgStep(.5)}
+requestAnimationFrame(loop);
 window.SecretFX={flame,bg,box,hatch:hatchStart,_h:hatch,hatchStop,flameStep,bgStep,boxStep};
 })();

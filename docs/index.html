@@ -670,6 +670,7 @@ svg.xesfl{overflow:visible}
 .xeoinfo{text-align:center;opacity:0;transform:translateY(16px);transition:.4s .25s;max-width:320px;padding:0 16px}
 .xeo.show .xeoinfo{opacity:1;transform:none}
 .xeoinfo small{font:900 11px ui-monospace,monospace;letter-spacing:.2em}.xeoinfo b{display:block;font-size:26px;margin:4px 0;color:#fff}.xeoinfo p{color:#c9c3e6;margin:0 0 12px;font-size:14px}
+.xeauto{display:flex;gap:10px;align-items:center;justify-content:center;margin:0 0 10px;font-size:13px;color:#ffe9a0}.xeauto .btn{padding:6px 12px;font-size:12px}.xeautot{text-align:left;margin:10px auto 4px;max-width:340px}
 .xeoinfo.sec{position:absolute;bottom:4vh;left:0;right:0;margin:auto;z-index:60}
 .xeo.secret{background:transparent}
 .xeo.secret .xeorev{z-index:60}
@@ -2372,24 +2373,30 @@ function xeSection(){if(!xeLive())return "";const k=XV_ADV_TO,opened=(S.xvAdv||{
   return `<div class="xeog r-${r}" style="--rc:${RAR[r].c}"><div class="xeoh"><span>${RAR[r].n.toUpperCase()}</span><span>${xePct(tot)}</span></div>${es.map(e=>{const s=e.id?skinById(e.id):null;return `<div class="xeoi${e.c?" co":""}"><span>${e.c?`❄️ ${e.c.toLocaleString("sk")} coinov`:`${ic[s.cat]} ${s.n}`}</span><span>${xePct(e.w)}</span></div>`}).join("")}</div>`}).join("");
  return `<div class="xebox"><span class="xelim">⏳ LIMITOVANÝ · ZOSTÁVA <b data-xecd>${xeCd()}</b></span><h3>Štedrovečerný box</h3><canvas data-sfx="box" class="xebx"></canvas>
  <div class="xeodds">${groups}</div><p class="xeleg">🔥 oheň · 🖼️ pozadie · 🎨 farba s odznakom · ❄️ coiny namiesto itemu. Duplikát vráti ${XE_PRICE*.25} coinov.</p>
+ <label class="xvauto xeautot"><input type="checkbox" data-xeauto ${S.xeAuto?"checked":""}><span><b>Auto-otváranie</b><small>Po otvorení sa sám otvorí ďalší box, kým máš coiny. Zastaví sa pri mythic alebo Secret.</small></span></label>
  <button class="xebuy" data-xebox ${c<XE_PRICE?"disabled":""}>Otvoriť za ${XE_PRICE} ${xvCoinSVG(20)}</button></div>`}
+document.addEventListener("change",e=>{const a=e.target.closest("[data-xeauto]");if(a){S.xeAuto=a.checked;save();SFX.tap()}});
 const _xeSec=xvSection;xvSection=function(){const h=_xeSec();const x=xeSection();if(!x)return h;const i=h.indexOf('<label class="xvauto">');return i<0?h+x:h.slice(0,i)+x+h.slice(i)};
 document.addEventListener("click",e=>{if(e.target.closest("[data-xebox]:not([disabled])")){SFX.tap();openXeBox()}});
-function openXeBox(free){if(document.getElementById("xeo"))return;if(free!==true){if(!xeLive()||!xeLeft()||xvCoins()<XE_PRICE)return;S.xvSpent=(S.xvSpent||0)+XE_PRICE}else if(!xvActive())return;const e=xeRoll();let dup=0,it=null;
+let xeAutoN=0,xeAutoT=null;
+function openXeBox(free){const old=document.getElementById("xeo");if(old){if(Date.now()-(+old.dataset.t||0)<15000)return;old.remove()}if(free!==true){if(!xeLive()||!xeLeft()||xvCoins()<XE_PRICE)return;S.xvSpent=(S.xvSpent||0)+XE_PRICE}else if(!xvActive())return;const e=xeRoll();let dup=0,it=null;
  if(e.c)S.xvBonus=(S.xvBonus||0)+e.c;else{it=skinById(e.id);if(ownedIds().includes(it.id)){dup=XE_PRICE*.25;S.xvBonus=(S.xvBonus||0)+dup}else S.owned=[...(S.owned||[]),it.id]}
  save();showXeOpen(e,it,dup)}
-function showXeOpen(e,it,dup){const ov=document.createElement("div");ov.id="xeo";ov.className="xeo";ov.innerHTML=`<canvas data-sfx="box" class="xeobx"></canvas><div class="xeorev"></div>`;document.body.appendChild(ov);
+function showXeOpen(e,it,dup){const ov=document.createElement("div");ov.id="xeo";ov.className="xeo";ov.dataset.t=Date.now();ov.innerHTML=`<canvas data-sfx="box" class="xeobx"></canvas><div class="xeorev"></div>`;document.body.appendChild(ov);
  requestAnimationFrame(()=>ov.classList.add("in"));try{SFX.charge()}catch(x){}buzz([10,40,10,40,10,40,30]);
- const close=()=>{try{SecretFX.hatchStop()}catch(x){}ov.classList.add("out");setTimeout(()=>{ov.remove();ENTER=false;render()},260)};
+ const close=()=>{clearTimeout(xeAutoT);xeAutoN=0;try{SecretFX.hatchStop()}catch(x){}ov.classList.add("out");setTimeout(()=>{ov.remove();ENTER=false;render()},260)};
  const btns=()=>{const can=xeLeft()&&xvCoins()>=XE_PRICE;return `<div class="two">${it&&!dup?`<button class="btn ghost" id="xeX">Neskôr</button><button class="btn" id="xeEq">Nasadiť</button>`:`<button class="btn ghost" id="xeX">Pokračovať</button><button class="btn" id="xeAg" ${can?"":"disabled"}>${xvCoinSVG(18)}Ďalší box</button>`}</div>`};
  const wire=()=>{ov.querySelector("#xeX").onclick=()=>{SFX.tap();close()};const eq=ov.querySelector("#xeEq");if(eq)eq.onclick=()=>{S.eq=S.eq||{};S.eq[it.cat]=it.id;save();applySkin();SFX.save();close();setTimeout(()=>toast("Nasadené: "+it.n),300)};
-  const ag=ov.querySelector("#xeAg");if(ag)ag.onclick=()=>{SFX.tap();try{SecretFX.hatchStop()}catch(x){}ov.remove();openXeBox()}};
- SecretFX.box.open(()=>{try{SFX.chargeStop()}catch(x){}const rv=ov.querySelector(".xeorev");
-  if(e.r==="secret"){ov.classList.add("secret");buzz([60,40,60,40,60,40,200]);SecretFX.hatch(it.cat==="bg"?"bg":"flame",it.n,it.cat==="bg"?"+20 % vianočných coinov za úlohy":"+10 % XP za úlohy",()=>{try{SFX.lvl()}catch(x){}rv.innerHTML=`<div class="xeoinfo sec">${dup?`<p>Duplikát. Vrátili sme ti ${dup} coinov.</p>`:""}${btns()}</div>`;ov.classList.add("show");wire()},ov);return}
+  const ag=ov.querySelector("#xeAg");if(ag)ag.onclick=()=>{SFX.tap();clearTimeout(xeAutoT);xeAutoN=0;try{SecretFX.hatchStop()}catch(x){}ov.remove();openXeBox()};const st=ov.querySelector("#xeStop");if(st)st.onclick=()=>{SFX.tap();clearTimeout(xeAutoT);xeAutoN=0;const b=ov.querySelector(".xeauto");if(b)b.innerHTML="<span>Auto zastavené</span>"}};
+ let fired=false;const go=()=>{if(fired||!ov.isConnected)return;fired=true;try{SFX.chargeStop()}catch(x){}const rv=ov.querySelector(".xeorev");
+  if(e.r==="secret"&&window.SecretFX&&SecretFX.hatch){clearTimeout(xeAutoT);xeAutoN=0;let hd=false;const hdone=()=>{if(hd||!ov.isConnected)return;hd=true;try{SFX.lvl()}catch(x){}rv.innerHTML=`<div class="xeoinfo sec">${dup?`<p>Duplikát. Vrátili sme ti ${dup} coinov.</p>`:""}${btns()}</div>`;ov.classList.add("show");wire()};setTimeout(hdone,11000);ov.classList.add("secret");buzz([60,40,60,40,60,40,200]);SecretFX.hatch(it.cat==="bg"?"bg":"flame",it.n,it.cat==="bg"?"+20 % vianočných coinov za úlohy":"+10 % XP za úlohy",hdone,ov);return}
   const R=RAR[e.r];ov.classList.add("rv");ov.style.setProperty("--rc",R.c);const [x,y]=[innerWidth/2,innerHeight*.42];burst(x,y,e.r==="mythic"?120:e.r==="legend"?80:40,true,[R.c,"#ffffff","#ffd35a"]);buzz([30]);
   (e.r==="mythic"||e.r==="legend"?SFX.lvl:e.r==="epic"?SFX.quest:SFX.done)();
-  rv.innerHTML=`<div class="xeoart">${e.c?xvCoinSVG(150):skinPreview(it,true)}</div><div class="xeoinfo"><small style="color:${R.c}">${R.n}${it?" · "+CAT[it.cat]:""}</small><b>${e.c?"+"+e.c.toLocaleString("sk")+" coinov":it.n}</b><p>${e.c?"Vianočné coiny namiesto itemu.":dup?`Duplikát. Vrátili sme ti ${dup} coinov.`:"Nový skin v tvojej kolekcii!"}</p>${btns()}</div>`;
-  setTimeout(()=>ov.classList.add("show"),60);wire()})}
+  const auto=S.xeAuto&&e.r!=="secret"&&e.r!=="mythic"&&xeLeft()&&xvCoins()>=XE_PRICE&&xvActive();if(S.xeAuto)xeAutoN++;
+  rv.innerHTML=`<div class="xeoart">${e.c?xvCoinSVG(150):skinPreview(it,true)}</div><div class="xeoinfo"><small style="color:${R.c}">${R.n}${it?" · "+CAT[it.cat]:""}</small><b>${e.c?"+"+e.c.toLocaleString("sk")+" coinov":it.n}</b><p>${e.c?"Vianočné coiny namiesto itemu.":dup?`Duplikát. Vrátili sme ti ${dup} coinov.`:"Nový skin v tvojej kolekcii!"}</p>${S.xeAuto?`<div class="xeauto">${auto?`<span>Auto · ${xeAutoN}. box</span><button type="button" class="btn ghost" id="xeStop">Zastaviť</button>`:`<span>Auto zastavené${e.r==="mythic"?": padol mythic!":" · "+xeAutoN+" boxov"}</span>`}</div>`:""}${btns()}</div>`;
+  setTimeout(()=>ov.classList.add("show"),60);wire();
+  if(auto){clearTimeout(xeAutoT);xeAutoT=setTimeout(()=>{if(!ov.isConnected||!S.xeAuto||!xeAutoN)return;ov.remove();openXeBox()},1600)}else xeAutoN=0};
+ SecretFX.box.open(go);setTimeout(go,4500)}
 /* Co je nove: Stedry den */
 const XE_NEWS={sk:{eyebrow:"ŠTEDROVEČERNÝ UPDATE",title:"Veselé Vianoce!",ok:"Idem na to",items:[
   {i:CALI,t:"24. okienko: 100 000 coinov",d:"Od 15:00 ho otvoríš, keď dnes splníš 10 úloh (aj ľahkých). Vnútri je 100 000 vianočných coinov a mýtický oheň Betlehemská hviezda."},
