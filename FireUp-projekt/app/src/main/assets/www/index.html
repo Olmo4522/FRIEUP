@@ -2574,18 +2574,26 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-rw]");if(o
 function rwTick(){if(Date.now()<NY_AT||Date.now()>TM_CLAIM_TO+864e5)return;tbanCheck();if(S.team&&!S.tmRew){if(Date.now()-tmAt>30000||!TEAM.length)tmPull().then(()=>setTimeout(rwPick,400));else rwPick()}}
 setTimeout(rwTick,5000);setInterval(rwTick,40000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(rwTick,1200)});
 if(Date.now()<NY_AT&&NY_AT-Date.now()<2e9)setTimeout(rwTick,NY_AT-Date.now()+20000);
-/* Stedrovecerny box: navysenie stastia (500 coinov = Secret sanca x2 na 10 boxov) */
-const XE_LUCK_P=500,XE_LUCK_N=10;
-const _lkRoll=xeRoll;xeRoll=function(){if(!((S.xeLuck||0)>0))return _lkRoll();S.xeLuck--;save();
- const T=XE_TAB.map(e=>Object.assign({},e));let extra=0;T.forEach(e=>{if(e.r==="secret"){extra+=e.w;e.w*=2}});const last=T[T.length-1];last.w=Math.round((last.w-extra)*1000)/1000;
- let r=Math.random()*100;for(const e of T){if(r<e.w)return XE_TAB.find(x=>x.id===e.id&&x.c===e.c&&x.r===e.r)||e;r-=e.w}return XE_TAB[XE_TAB.length-1]};
-function xeBuyLuck(){if(!xeLive()||!xeLeft()||xvCoins()<XE_LUCK_P)return;S.xvSpent=(S.xvSpent||0)+XE_LUCK_P;S.xeLuck=(S.xeLuck||0)+XE_LUCK_N;save();SFX.quest&&SFX.quest();buzz([20,30,20]);
+/* Stedrovecerny box: luck — kazdy nakup za 500 coinov = +1x luck na 5 minut, da sa stackovat bez limitu */
+const XE_LUCK_P=500,XE_LUCK_T=300000;
+function xeLkList(){const n=Date.now();S.xeLk=(S.xeLk||[]).filter(t=>t>n);return S.xeLk}
+function xeLuckN(){return xeLkList().length}
+setTimeout(()=>{try{if((S.xeLuck||0)>0){const n=Math.ceil(S.xeLuck/10);S.xeLk=(S.xeLk||[]).concat(Array.from({length:n},()=>Date.now()+XE_LUCK_T));S.xeLuck=0;save();ENTER=false;render()}}catch(e){}},300);
+function xeEffTab(){const N=xeLuckN(),m=1+N;if(!N)return XE_TAB;const sec=XE_TAB.filter(e=>e.r==="secret").reduce((a,e)=>a+e.w,0),rest=100-sec,newSec=sec*m,k=(100-Math.min(99.9,newSec))/rest,sk=Math.min(99.9,newSec)/newSec;
+ return XE_TAB.map(e=>Object.assign({},e,{w:e.r==="secret"?e.w*m*sk:e.w*k}))}
+const _lkRoll=xeRoll;xeRoll=function(){if(!xeLuckN())return _lkRoll();const T=xeEffTab();let r=Math.random()*100;for(let i=0;i<T.length;i++){if(r<T[i].w)return XE_TAB[i];r-=T[i].w}return XE_TAB[XE_TAB.length-1]};
+function xeBuyLuck(){if(!xeLive()||!xeLeft()||xvCoins()<XE_LUCK_P)return;S.xvSpent=(S.xvSpent||0)+XE_LUCK_P;S.xeLk=xeLkList().concat(Date.now()+XE_LUCK_T);save();SFX.quest&&SFX.quest();buzz([20,30,20]);
  const b=document.querySelector("[data-xeluck]");if(b){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,50,true,["#4ade80","#ffd35a","#ffffff"])}
- toast(`Šťastie ×2 na ďalších ${S.xeLuck} boxov`);ENTER=false;render()}
+ toast(`🍀 Luck ${xeLuckN()}× na 5 minút`);ENTER=false;render()}
 document.addEventListener("click",e=>{if(e.target.closest("[data-xeluck]:not([disabled])")){SFX.tap();xeBuyLuck()}});
-const _lkSec=xeSection;xeSection=function(){let h=_lkSec();if(!h||h.indexOf("data-xebox")<0)return h;const n=S.xeLuck||0,c=xvCoins();
- if(n>0){h=h.replace(/(🔥 Srdce Vianoc<\/span><span>)0,05 %/,"$10,1 %").replace(/(🖼️ Zlatá polnoc<\/span><span>)0,05 %/,"$10,1 %").replace(/(SECRET<\/span><span>)0,1 %/,"$10,2 %").replace(/(❄️ 200 coinov<\/span><span>)32,9 %/,"$132,8 %").replace(/(VZÁCNY<\/span><span>)54,9 %/,"$154,8 %")}
- const lk=`<div class="xeluck${n>0?" on":""}"><span class="xelk-ic">🍀</span><span class="xelk-t"><b>${n>0?`Šťastie ×2 aktívne`:"Navýš si šťastie"}</b><small>${n>0?`Secret šanca je dvojnásobná ešte na <b>${n}</b> ${pl(n,"box","boxy","boxov")}.`:`Za ${XE_LUCK_P} coinov máš dvojnásobnú šancu na Secret na ${XE_LUCK_N} boxov.`}</small></span><button type="button" class="xelk-b" data-xeluck ${c<XE_LUCK_P?"disabled":""}>${n>0?"+10 boxov":"Navýšiť"} · ${XE_LUCK_P}</button></div>`;
+const xePc=w=>{const v=w>=10?Math.round(w*10)/10:w>=1?Math.round(w*100)/100:Math.round(w*1000)/1000;return String(v).replace(".",",")+" %"};
+function xeLkCd(){const L=xeLkList();if(!L.length)return "";const s=Math.max(0,Math.ceil((Math.min(...L)-Date.now())/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
+let xeLkLast=-1;setInterval(()=>{const n=xeLuckN();document.querySelectorAll("[data-xelkcd]").forEach(el=>el.textContent=xeLkCd());if(n!==xeLkLast&&xeLkLast>=0&&document.querySelector(".xeluck")&&!document.getElementById("xeo")){ENTER=false;render()}xeLkLast=n},1000);
+const _lkSec=xeSection;xeSection=function(){let h=_lkSec();if(!h||h.indexOf("data-xebox")<0)return h;const N=xeLuckN(),c=xvCoins(),ic={flame:"🔥",bg:"🖼️",accent:"🎨"};
+ if(N){const T=xeEffTab();const groups=["secret","mythic","legend","epic","rare"].map(r=>{const es=T.filter(e=>e.r===r),tot=es.reduce((a,e)=>a+e.w,0);
+  return `<div class="xeog r-${r}" style="--rc:${RAR[r].c}"><div class="xeoh"><span>${RAR[r].n.toUpperCase()}</span><span>${xePc(tot)}</span></div>${es.map(e=>{const s=e.id?skinById(e.id):null;return `<div class="xeoi${e.c?" co":""}"><span>${e.c?`❄️ ${e.c.toLocaleString("sk")} coinov`:`${ic[s.cat]} ${s.n}`}</span><span>${xePc(e.w)}</span></div>`}).join("")}</div>`}).join("");
+  h=h.replace(/<div class="xeodds">[\s\S]*?<\/div><p class="xeleg">/,`<div class="xeodds">${groups}</div><p class="xeleg">`)}
+ const lk=`<div class="xeluck${N?" on":""}"><span class="xelk-ic">🍀</span><span class="xelk-t"><b>${N?`Luck ${N}× aktívny`:"Luck na Secret"}</b><small>${N?`Šanca na Secret je ×${N+1}. Najbližší luck skončí o <b data-xelkcd>${xeLkCd()}</b>.`:`Každý luck za ${XE_LUCK_P} coinov pridá +1× šancu na Secret na 5 minút. Dá sa stackovať bez limitu.`}</small></span><button type="button" class="xelk-b" data-xeluck ${c<XE_LUCK_P?"disabled":""}>+1× · ${XE_LUCK_P}</button></div>`;
  const i=h.indexOf('<label class="xvauto xeautot">');return i<0?h:h.slice(0,i)+lk+h.slice(i)};
 window.SFX=SFX;window.closeLayer=closeLayer;S=lsGet()||seed();S.quests=S.quests||[];S.ts=S.ts||{};S.eq=S.eq||{};S.owned=S.owned||[];if(!S.gift){S.gift=1;S.coinBonus=(S.coinBonus||0)+300;window.__gift=1}applySkin();if(!S.lv)S.lv=levelOf(totalXP()).L;
 render();connect();fbStart();showBan();maybeNews();if(window.__gift)setTimeout(()=>{toast("Darček k Big update: 300 mincí");coinFloat(innerWidth-90,40,300)},2600);else if(window.__all)setTimeout(()=>toast("Testovací režim: všetky skiny odomknuté"),2600);
